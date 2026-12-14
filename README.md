@@ -1,2 +1,41 @@
-# 3plusNotes
-3+Notes · 广东 3+证书高职高考学习笔记与交互式数学图解
+# 3+Notes · 0.1.0
+
+广东 3+证书的中文学习笔记原型。首页选择数学，再从解析几何进入双曲线。语文、英语和其他数学章节仍待整理。未连接服务器或分析平台。
+
+## 直接打开
+
+用支持脚本的现代浏览器打开 docs/index.html 即可。文件内有公式、字形和图形，无 CDN 请求。某些聊天软件或 iOS 文件预览会禁止运行脚本，这时使用本地 HTTP 服务。
+
+```sh
+python3 -m http.server 8000 --directory docs
+```
+
+浏览器访问 http://localhost:8000 。同一可信局域网中的手机可访问电脑的局域网地址及端口 8000。禁用脚本时可看简化只读版。只在需要时开启，用 Ctrl+C 结束。文件和网站属于不同来源，收藏不会跨来源自动同步。
+
+## 维护
+
+用 Node.js 22 或更新版本和 npm。初次执行 npm ci。修改后执行 npm run build，生成 docs/index.html。项目采用结构化 JavaScript 内容模块与原生浏览器组件，构建阶段调用 KaTeX，并将 WOFF2 一并打包。在章节很少时，单文件便于离线传递，免去前端框架和运行时依赖。构建会重新打包静态文件，无需重写页面。章节增多后可按学科拆包。未来在获得发布许可并确认素材许可后，可将 GitHub Pages 来源设为主分支 /docs。本版仅供本地试用。
+
+1. 在 content/catalog.json 找到学科，groups 的每个数组第一项为分类标题，其余为模块名。新增语文或英语时先填入相应分组。
+2. 新建 content/你的章节名.mjs，参考下方模板。id 用唯一的英文、数字和短横线，subject 为 cn、math 或 en，module 需与目录完全一致。只有可信维护者可以提交可执行模块。内容字段使用受信任文本，不要直接粘贴外部 HTML。
+3. sections 每一项对应一个目录项，顺序也用于收藏与链接。已有条目尽量只追加，重排前迁移旧索引。公式用 String.raw，普通中文段落无需转义 LaTeX。可选字段有 example 与 steps、warn、extra、table、quickTable。chart 支持 distance、compare、axes，仅供本章使用。新图在 ui/geometry.js 中添加独立绘制逻辑。不要给其他学科复用本章推导。
+4. 构建后按 TESTS.md 复核并更新 CHANGELOG.md。测试中的章节数量与样例断言对应 V0.1，扩展时一并维护。
+
+```js
+export default {
+  id: "your-topic", subject: "math", module: "圆", title: "填写标题",
+  code: "自定编号", intro: "说明要解决的问题", source: "资料来源与核验说明",
+  sections: [{
+    name: "知识点名", keys: "检索词", cue: "何时使用", formulas: [],
+    note: "成立条件和符号", explain: "大白话解释",
+    example: "教学例题", steps: ["提取已知", "代入验算"], warn: "易错原因"
+  }]
+}
+```
+
+## 文件
+
+- content/ 为资料，ui/ 为界面、插画和互动几何，build.mjs 负责打包。
+- tests/ 为重复运行的数学与浏览器检查，TESTS.md 记录结果与限制。
+- DESIGN.md、AGENTS.md 和 CHANGELOG.md 分别记录界面规则、内容规范和版本变化。
+- KaTeX 授权见 KATEX-LICENSE.txt。项目自身的开源许可证待维护者决定。

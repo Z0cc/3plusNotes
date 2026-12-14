@@ -1,0 +1,5 @@
+// Read-only version for embedded viewers with scripting disabled.
+export function fallback(chapters){
+ return '<div style="max-width:720px;margin:30px auto"><b>3+Notes · 只读版</b><p>当前预览未运行脚本。请在浏览器中打开完整版使用目录、互动图和收藏。</p>'+
+ chapters.map(c=>`<article><h1>${c.title}</h1><p>${c.intro}</p>${c.sections.map(s=>`<section><h2>${s.name}</h2><p>${s.cue||''}</p>${(s.formulas||[]).map(x=>'<div class="eq">'+x+'</div>').join('')}<p>${s.note||''}</p><p>${s.explain||''}</p>${s.example?`<b>${s.example}</b><ol>${s.steps.map(text=>'<li>'+text+'</li>').join('')}</ol>`:''}<p>${s.warn||''}</p></section>`).join('')}<p>${c.source}</p></article>`).join('')+'</div>'
+}
