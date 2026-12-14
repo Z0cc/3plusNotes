@@ -32,5 +32,21 @@ for(let mode of ['horizontal','vertical']){
  near(mode==='vertical'?y*y/9-x*x/16:x*x/9-y*y/16,1)
  }
 }
-assert.equal(ch.sections.length,6)
+assert.equal(ch.sections.length,29)
 console.log('Passed:',count,'interactive states, 844 curve points, 8 markers and example values')
+assert.equal(new Set(ch.order).size,29)
+ch.order.forEach((id,i)=>assert.equal(ch.sections[id].number,i+1))
+for(let v of [-1,1]){
+ near(4*9-9*0,36);near(4*0-9*4,-36)
+ near(4**2/4-(v*6)**2/12,1)
+ near((v*3)**2/9,1)
+ near(Math.hypot(3.6+v*5,Math.sqrt(7.04)),v===1?9:3)
+}
+near(4**2/4-6**2/12,1)
+near((-2.5)**2-(-1.5)**2,4)
+near(12*4/2,24);near(2/(3-9/5),5/3)
+near(Math.sqrt(1+(4/3)**2),5/3);near(Math.sqrt(1+(3/4)**2),5/4)
+near(2*4-2,6);near(8**2-4*16,0)
+for(const m of [-4,-2,-1.5,0,0.75,1,2])assert.equal((m-1)*(m+2)<0,m>-2&&m<1)
+for(const v of [-1,1])near(Math.hypot(4.2+v*5,Math.sqrt(15.36)),v===1?10:4)
+console.log('M16 order, examples and parameter bounds passed')

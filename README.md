@@ -1,4 +1,4 @@
-# 3+Notes · 0.1.1
+# 3+Notes · 0.2.0
 
 广东 3+证书的中文学习笔记原型。首页选择数学，再从解析几何进入双曲线。语文、英语和其他数学章节仍待整理。未连接服务器或分析平台。
 
@@ -19,7 +19,7 @@ python3 -m http.server 8000 --directory docs
 1. 在 content/catalog.json 找到学科，groups 的每个数组第一项为分类标题，其余为模块名。新增语文或英语时先填入相应分组。
 2. 新建 content/你的章节名.mjs，参考下方模板。id 用唯一的英文、数字和短横线，subject 为 cn、math 或 en，module 需与目录完全一致。只有可信维护者可以提交可执行模块。内容字段使用受信任文本，不要直接粘贴外部 HTML。
 3. sections 每一项对应一个目录项，顺序也用于收藏与链接。已有条目尽量只追加，重排前迁移旧索引。公式用 String.raw，普通中文段落无需转义 LaTeX。可选字段有 example 与 steps、warn、extra、table、quickTable。chart 支持 distance、compare、axes，仅供本章使用。新图在 ui/geometry.js 中添加独立绘制逻辑。不要给其他学科复用本章推导。
-4. 构建后按 TESTS.md 复核并更新 CHANGELOG.md。测试中的章节数量与样例断言对应 V0.1，扩展时一并维护。
+4. 构建后按 TESTS.md 复核并更新 CHANGELOG.md。测试中的章节数量与样例断言对应当前版本，扩展时一并维护。
 
 ```js
 export default {
@@ -41,3 +41,5 @@ export default {
 - KaTeX 授权见 KATEX-LICENSE.txt。项目自身的开源许可证待维护者决定。
 
 行内数学用美元符号包裹。例如在内容模块中写 `` example: String.raw`已知 $\dfrac{x^2}{9}-\dfrac{y^2}{16}=1$，求焦距。` ``。普通引号字符串里的反斜杠需要双写。执行 python tests/fractions.py 检查分式，需安装 Chromium 与 WebKit。
+
+M16 总复习版包括 26 节、三种圆锥曲线对照、考前速记与题目识别路线。book.order 控制阅读顺序，数组下标作为永久链接 ID。添加新内容时追加后登记显示顺序，勿根据显示节号推断下标。运行 python tests/m16.py 和 WEBKIT=1 python tests/m16.py 检查两个新交互图及链接。

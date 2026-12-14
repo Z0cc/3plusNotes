@@ -32,13 +32,13 @@ function header(id){
  <button data-act="stars" aria-label="我的收藏">${ico('star')}<span>我的收藏</span></button><button id="theme" data-act="theme"></button></nav>`
  theme()
 }
-const entry=(c,i)=>`<a class="entry" href="#${c.id}/${i}"><i>${ico(c.module==='双曲线'?'curve':'book')}</i><div><b>${i===null?c.title:c.sections[i].name}</b><small>${catalog.find(x=>x.id===c.subject).title}　/　${c.module}　/　${c.code}${i===null?'':' · '+pad(i+1)}</small></div>${ico('right')}</a>`.replace('/null"','"')
+const entry=(c,i)=>`<a class="entry" href="#${c.id}/${i}"><i>${ico(c.module==='双曲线'?'curve':'book')}</i><div><b>${i===null?c.title:c.sections[i].name}</b><small>${catalog.find(x=>x.id===c.subject).title}　/　${c.module}　/　${c.code}${i===null?'':' · '+pad(c.sections[i].number??i+1)}</small></div>${ico('right')}</a>`.replace('/null"','"')
 function home(){
  const c=chapters.find(x=>x.id===get('last',''))||chapters[0],last=get('last','')===c?.id
  return `<div class="home"><div class="intro"><div class="eyebrow">广东 3+证书高职高考</div><h1>学科知识库</h1><p>选择一门学科，按章节学习或快速查找公式。</p></div>
  <div class="shelf">${catalog.map((s,i)=>`<a href="#${s.id}" class="cover ${s.id}"><div class="coverHead"><div><h2>${s.title}</h2><em>${s.en}</em></div>${ico('arrow')}</div>${cover(s.id)}</a>`).join('')}</div>
  ${c?`<h3 class="blockTitle">${ico(last?'clock':'book')}${last?'继续阅读':'最新笔记'}</h3>${entry(c,null)}`:''}
- <footer>3+Notes　/　广东 3+证书学习笔记 <span>V0.1.1</span></footer></div>`
+ <footer>3+Notes　/　广东 3+证书学习笔记 <span>V0.2.0</span></footer></div>`
 }
 function modules(s,sidebar=false){
  return s.groups.map(([theme,...ms])=>`<div class="group"><h3>${theme}</h3>${ms.map(m=>{
@@ -50,11 +50,15 @@ function subject(s){
  const available=chapters.filter(c=>c.subject===s.id)
  return `<div class="catalog"><a class="back" href="#home">${ico('back')}学科首页</a><h1>${s.title} <em>${s.en}</em></h1>${available.length?`<p>按知识模块浏览 · 已收录 ${available.length} 篇笔记</p>${modules(s)}`:`<p>本学科笔记待整理。</p><a class="back" href="#math">查看数学目录 ${ico('arrow')}</a>`}</div>`
 }
-function toc(c){return c.sections.map((s,i)=>`<a href="#${c.id}/${i}" data-index="${i}"><span>${pad(i+1)}</span>${s.name}</a>`).join('')}
+function toc(c){return c.order.map(i=>{
+ const s=c.sections[i]
+ return (s.group?'<h4>'+s.group+'</h4>':'')+`<a href="#${c.id}/${i}" data-index="${i}"><span>${pad(s.number??i+1)}</span>${s.name}</a>`
+}).join('')}
 const eqs=a=>a.map(e=>`<div class="eq" tabindex="0">${e}</div>`).join('')
 function section(s,i){
  const key=current.id+'/'+i
- return `<section id="s${i}"><div class="row"><h2><span>${pad(i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>
+ return `<section id="s${i}">${s.group?`<div class="eyebrow">${s.group}</div>`:""}<div class="row"><h2><span>${pad(s.number??i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>
+  ${s.level?`<small class="priority">${'★'.repeat(s.level)}　${s.level===3?'必须背诵':s.level===2?'熟悉应用':s.number>=22?'拓展 · 考试范围待核实':'理解即可'}</small>`:''}
  <p>${s.cue||''}</p>
  ${s.formulas?.length?`<div class="formula"><div>${eqs(s.formulas)}</div><button data-reveal>点击查看公式</button></div>`:''}
  <p>${s.note||''}</p>
@@ -69,18 +73,20 @@ function article(c,s){
  return `<div class="reader"><aside class="left"><a class="back" href="#${s.id}">${ico('back')}${s.title}目录</a>${modules(s,true)}</aside>
  <article><div class="mobile row"><a class="back" href="#${s.id}">${ico('back')}${s.title}目录</a><button data-act="toc">${ico('list')} 本章目录</button></div>
  <div class="eyebrow">${c.code}　/　${c.module}</div><h1>${c.title}</h1>
- ${c.groups?`<details class="progress"><summary>第 01 组　${c.groups[0]}</summary>${c.groups.slice(1).map((x,i)=>'<small>'+pad(i+2)+'　'+x+' · 待整理</small>').join('')}</details>`:''}
+ ${c.id==='hyperbola'?`<small>26 节知识点 · 3 份复习资料 · 星级仅表示复习建议</small><nav class="shortcuts"><a href="#hyperbola/7">渐近线</a><a href="#hyperbola/10">离心率</a><a href="#hyperbola/28">考前速记</a><a href="#hyperbola/5">读题路线</a></nav>`:''}
  <p>${c.intro}</p>
  <div class="tools row"><div class="switch">${['完整笔记','公式速查'].map((x,i)=>`<button aria-pressed="${mode===(i?'quick':'full')}" data-mode="${i?'quick':'full'}">${x}</button>`).join('')}</div><button data-act="mask">${ico('eye')}隐藏公式</button></div>
- ${c.sections.map(section).join('')}<p class="source">${c.source}</p><a class="back" href="#${s.id}">${ico('back')}返回${s.title}目录</a></article>
+ ${c.order.map(i=>section(c.sections[i],i)).join('')}<p class="source">${c.source}</p><a class="back" href="#${s.id}">${ico('back')}返回${s.title}目录</a></article>
  <aside class="right"><h3>本页目录</h3>${toc(c)}<button data-act="top">↑　回到顶部</button></aside></div>`
 }
 function mark(){
  if(!current||!track||dialog.open)return
- const list=all('section');active=Math.max(0,list.findLastIndex(e=>e.getBoundingClientRect().top<=190))
- if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)active=list.length-1
+ const list=all('section'),oldActive=active;let pos=Math.max(0,list.findLastIndex(e=>e.getBoundingClientRect().top<=190))
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)pos=list.length-1
+ active=current.order[pos]
+ if(oldActive!==active){const el=$(`.right [data-index="${active}"]`),bar=$('.right');if(el&&bar.clientHeight&&(el.offsetTop<bar.scrollTop||el.offsetTop+el.offsetHeight>bar.scrollTop+bar.clientHeight))bar.scrollTop=el.offsetTop-100}
  all('[data-index]').forEach(a=>a.classList.toggle('active',+a.dataset.index===active))
- save('position:'+current.id+mode,{i:active,y:scrollY})
+ save('position:'+current.id+mode,{i:active,y:scrollY,edition:2})
 }
 function jump(i){
  track=true;$('#s'+i)?.scrollIntoView();mark()
@@ -95,10 +101,11 @@ function render(index,keep=false){
  document.title=(current?.title||s?.title||'学科知识库')+' · 3+Notes'
  main.innerHTML=current?article(current,s):s?subject(s):home()
  if(!current){scrollTo(0,0);return}
- initDemo();save('last',id)
+ initDemo();initStudy();save('last',id)
  const pos=get('position:'+id+mode,{i:0,y:0}),target=index??(n===undefined?null:+n)
  if(index===-1){scrollTo(0,0);track=true;mark()}
  else if(target!==null&&current.sections[target])jump(target)
+ else if(!pos.edition&&pos.y>180&&current.sections[pos.i])jump(pos.i)
  else{scrollTo(0,pos.y);track=true;mark()}
 }
 history.scrollRestoration='manual'
@@ -111,7 +118,7 @@ function modal(type){
  let q=$('dialog input')?.value.trim().toLowerCase()||'',items=[]
  if(type==='toc')$('.results').innerHTML=toc(current)
  else{
- for(const c of chapters)c.sections.forEach((s,i)=>{
+ for(const c of chapters)c.order.forEach(i=>{const s=c.sections[i]
  if(type==='stars'?stars.includes(c.id+'/'+i):(c.title+c.code+s.searchText).toLowerCase().includes(q))items.push(entry(c,i))
  })
  $('.results').innerHTML=items.join('')||`<p>${search?'没有匹配的知识点，试试「焦距」。':'还没有收藏。点击知识点右侧的书签即可保存。'}</p>`

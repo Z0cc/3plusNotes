@@ -27,12 +27,12 @@ with sync_playwright() as p:
   for subject in ['cn','en']:
    click('.'+subject);assert '待整理' in a.inner_text('main');click('.back')
   click('.math');assert a.locator('.pending').count()==11
-  click('.ready');assert a.locator('section').count()==6
-  assert a.locator('.eq .katex').count()==15
+  click('.ready');assert a.locator('section').count()==29
+  assert a.locator('.eq .katex').count()==75
   assert a.evaluate("Array.from(document.querySelectorAll('.geo span')).every(e=>e.getBoundingClientRect().width>0)")
   assert a.evaluate("document.fonts.check('18px KaTeX_Main')")
-  click('#side');assert 'PF₁ 2.00' in a.inner_text('output')
-  a.locator('#a').press('ArrowRight');assert '2a ＝ 8' in a.inner_text('output')
+  click('#side');assert 'PF₁ 2.00' in a.inner_text('#readout')
+  a.locator('#a').press('ArrowRight');assert '2a ＝ 8' in a.inner_text('#readout')
   click('#reset')
   a.evaluate("document.querySelector('#plot svg').scrollIntoView({block:'center'})");a.wait_for_timeout(120)
   box=a.locator('#plot svg').bounding_box()

@@ -189,3 +189,16 @@ section{scroll-margin-top:calc(var(--top) + 110px)}
 .inline-math .katex{font-size:1.12em}
 .live-equation{color:var(--fg);font-size:16px;line-height:1.4}
 td .inline-math{font-size:16px}
+:root{--green:#107455}
+[data-theme=dark]{--green:#79e1b6}
+.shortcuts{padding:0;gap:8px 18px;height:auto;flex-wrap:wrap;margin:16px 0;font-size:14px;color:var(--blue);font-weight:600}
+.shortcuts a{padding:8px 0}
+.priority{color:var(--orange);font-size:13px}
+.right h4,.results h4{font-size:13px;margin:18px 0 7px;color:var(--sub)}
+.right [data-index]{padding-block:6px}
+[data-study] .switch{justify-content:center;width:fit-content;margin:auto}
+[data-study] .sliders label{grid-template-columns:26px 1fr 46px}
+.conics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:8px}
+.conics figure{padding:5px}
+.geo span{font-size:13px}
+@media(max-width:500px){th,td{padding:7px 4px;font-size:13px}.shortcuts{gap:6px 13px}.conics figure{margin:7px 0}}

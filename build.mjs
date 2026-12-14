@@ -16,6 +16,11 @@ for(const v of ['x','y']){
  fracParts[v]={}
  for(let i=1;i<=5;i++)fracParts[v][i]=inline('$\\dfrac{'+v+'^2}{'+(i*i)+'}$')
 }
+const ratios={}
+for(let i=2;i<=5;i++){
+ ratios[i]={}
+ for(let j=2;j<=5;j++)ratios[i][j]=inline('$\\dfrac{'+i+'}{'+j+'}$')
+}
 for(const file of fs.readdirSync('content').filter(x=>x.endsWith('.mjs'))){
  const ch=(await import('./content/'+file)).default
  if(!catalog.find(s=>s.id===ch.subject)?.groups.some(g=>g.slice(1).includes(ch.module))||chapters.some(c=>c.id===ch.id))throw Error('检查目录或章节 ID')
@@ -27,13 +32,14 @@ for(const file of fs.readdirSync('content').filter(x=>x.endsWith('.mjs'))){
   item.searchText=JSON.stringify({...item,formulas:null,derivation:null})
   for(const k of ['cue','note','explain','steps','warn','extra','example','table','proofIntro','proofStep'])if(item[k])item[k]=inline(item[k])
  }
+ ch.order??=ch.sections.map((_,i)=>i)
  chapters.push(ch)
 }
 const dir='node_modules/katex/dist/'
 let css=read(dir+'katex.min.css').replace(/src:url\((fonts\/[^)]+\.woff2)\)[^;}]+/g,(_,p)=>'src:url(data:font/woff2;base64,'+fs.readFileSync(dir+p).toString('base64')+') format("woff2")')
 if(css.includes('url(fonts/'))throw Error('字体未内嵌')
 let html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fafaf9"><title>3+Notes</title><style>${css}\n${read('ui/base.css')}</style></head><body><header></header><main><noscript>${fallback(chapters)}</noscript></main><dialog></dialog><script>
-const {catalog,chapters,fracParts}=${JSON.stringify({catalog,chapters,fracParts}).replaceAll('<','\\u003c')}
+const {catalog,chapters,fracParts,ratios}=${JSON.stringify({catalog,chapters,fracParts,ratios}).replaceAll('<','\\u003c')}
 ${['art','geometry','app'].map(x=>read('ui/'+x+'.js')).join('\n')}
 </script><!-- KaTeX license
 ${read('node_modules/katex/LICENSE')} --></body></html>`
