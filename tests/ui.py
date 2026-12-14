@@ -28,7 +28,7 @@ with sync_playwright() as p:
    click('.'+subject);assert '待整理' in a.inner_text('main');click('.back')
   click('.math');assert a.locator('.pending').count()==11
   click('.ready');assert a.locator('section').count()==6
-  assert a.locator('.katex').count()==15
+  assert a.locator('.eq .katex').count()==15
   assert a.evaluate("Array.from(document.querySelectorAll('.geo span')).every(e=>e.getBoundingClientRect().width>0)")
   assert a.evaluate("document.fonts.check('18px KaTeX_Main')")
   click('#side');assert 'PF₁ 2.00' in a.inner_text('output')

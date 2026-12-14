@@ -1,4 +1,4 @@
-# 3+Notes · 0.1.0
+# 3+Notes · 0.1.1
 
 广东 3+证书的中文学习笔记原型。首页选择数学，再从解析几何进入双曲线。语文、英语和其他数学章节仍待整理。未连接服务器或分析平台。
 
@@ -39,3 +39,5 @@ export default {
 - tests/ 为重复运行的数学与浏览器检查，TESTS.md 记录结果与限制。
 - DESIGN.md、AGENTS.md 和 CHANGELOG.md 分别记录界面规则、内容规范和版本变化。
 - KaTeX 授权见 KATEX-LICENSE.txt。项目自身的开源许可证待维护者决定。
+
+行内数学用美元符号包裹。例如在内容模块中写 `` example: String.raw`已知 $\dfrac{x^2}{9}-\dfrac{y^2}{16}=1$，求焦距。` ``。普通引号字符串里的反斜杠需要双写。执行 python tests/fractions.py 检查分式，需安装 Chromium 与 WebKit。

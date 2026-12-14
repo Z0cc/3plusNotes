@@ -184,3 +184,8 @@ section{scroll-margin-top:calc(var(--top) + 110px)}
 @media(pointer:coarse){.switch button,.search{min-height:44px}.left .group a,.right a{min-height:44px}}
 @media(min-width:681px) and (max-width:880px){.compare{grid-template-columns:1fr}}
 @media(max-height:500px){.tools,.mobile{position:static}section{scroll-margin-top:var(--top)}.results{max-height:40dvh}}
+.inline-math,.live-equation{display:inline-block;white-space:nowrap;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.inline-math{padding:.4em .12em .53em;line-height:1.25}
+.inline-math .katex{font-size:1.12em}
+.live-equation{color:var(--fg);font-size:16px;line-height:1.4}
+td .inline-math{font-size:16px}

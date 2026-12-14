@@ -41,8 +41,12 @@ function graph(mode,a=3,b=4,t=0,side=1){
  }
  return `<div class="geo"><svg role="img" aria-label="${vertical?'上下':'左右'}开口，实半轴 ${a}，虚半轴 ${b}，半焦距 ${c.toFixed(2)}" viewBox="0 0 360 ${H*2}">${g}</svg>${labels}</div>`
 }
+function equation(a,b,vertical=false){
+ const [u,v]=vertical?['y','x']:['x','y']
+ return `<span class="live-equation">${fracParts[u][a]} − ${fracParts[v][b]} ＝ 1</span>`
+}
 function diagram(m){
- if(m==='compare')return `<div class="compare">${['horizontal','vertical'].map((q,i)=>`<figure>${graph(q)}<figcaption>${i?'上下开口 · y²/9 − x²/16 ＝ 1':'左右开口 · x²/9 − y²/16 ＝ 1'}</figcaption></figure>`).join('')}</div><small>两图同尺度。蓝点为顶点，红点为焦点。</small>`
+ if(m==='compare')return `<div class="compare">${['horizontal','vertical'].map((q,i)=>`<figure>${graph(q)}<figcaption>${i?'上下开口':'左右开口'}<br>${equation(3,4,!!i)}</figcaption></figure>`).join('')}</div><small>两图同尺度。蓝点为顶点，红点为焦点。</small>`
  if(m==='axes')return `<figure>${graph(m)}<figcaption>蓝色为实轴，橙色为虚轴，红色虚线长为 c。每格 1 个单位。</figcaption></figure>`
  return `<figure class="demo"><div class="row"><strong>拖动点 P</strong><button id="side">切到左支</button></div><div id="plot"></div><output id="readout"></output><div class="sliders">${[['P 的位置','t',-68,68,0],['实半轴 a','a',1,5,3],['虚半轴 b','b',1,5,4]].map(([l,k,min,max,v])=>`<label>${l}<input aria-label="${l}" id="${k}" type="range" min="${min}" max="${max}" value="${v}"><b id="v${k}"></b></label>`).join('')}</div><div class="row"><small>横纵同尺度 · 距离保留两位小数</small><button id="reset">重置</button></div></figure>`
 }
@@ -53,7 +57,7 @@ function initDemo(){
  function update(){
  const a=+el('a').value,b=+el('b').value,t=el('t').value/100,{x,y,c,d1,d2}=model(a,b,t,side)
  plot.innerHTML=graph('distance',a,b,t,side)
- el('readout').innerHTML=`<div>x²/${a*a} − y²/${b*b} ＝ 1　 c ≈ ${c.toFixed(2)}</div><div>PF₁ <b>${d1.toFixed(2)}</b>　 PF₂ <b>${d2.toFixed(2)}</b></div><strong>差的绝对值 ＝ 2a ＝ ${2*a}</strong>`
+ el('readout').innerHTML=`<div>${equation(a,b)}　 c ≈ ${c.toFixed(2)}</div><div>PF₁ <b>${d1.toFixed(2)}</b>　 PF₂ <b>${d2.toFixed(2)}</b></div><strong>差的绝对值 ＝ 2a ＝ ${2*a}</strong>`
  el('vt').textContent='('+x.toFixed(2)+', '+y.toFixed(2)+')'
  el('va').textContent=a;el('vb').textContent=b
  el('side').textContent=side===1?'切到左支':'切到右支'

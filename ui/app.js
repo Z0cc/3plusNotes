@@ -38,7 +38,7 @@ function home(){
  return `<div class="home"><div class="intro"><div class="eyebrow">广东 3+证书高职高考</div><h1>学科知识库</h1><p>选择一门学科，按章节学习或快速查找公式。</p></div>
  <div class="shelf">${catalog.map((s,i)=>`<a href="#${s.id}" class="cover ${s.id}"><div class="coverHead"><div><h2>${s.title}</h2><em>${s.en}</em></div>${ico('arrow')}</div>${cover(s.id)}</a>`).join('')}</div>
  ${c?`<h3 class="blockTitle">${ico(last?'clock':'book')}${last?'继续阅读':'最新笔记'}</h3>${entry(c,null)}`:''}
- <footer>3+Notes　/　广东 3+证书学习笔记 <span>V0.1</span></footer></div>`
+ <footer>3+Notes　/　广东 3+证书学习笔记 <span>V0.1.1</span></footer></div>`
 }
 function modules(s,sidebar=false){
  return s.groups.map(([theme,...ms])=>`<div class="group"><h3>${theme}</h3>${ms.map(m=>{
@@ -112,7 +112,7 @@ function modal(type){
  if(type==='toc')$('.results').innerHTML=toc(current)
  else{
  for(const c of chapters)c.sections.forEach((s,i)=>{
- if(type==='stars'?stars.includes(c.id+'/'+i):(c.title+c.code+JSON.stringify({...s,formulas:null,derivation:null})).toLowerCase().includes(q))items.push(entry(c,i))
+ if(type==='stars'?stars.includes(c.id+'/'+i):(c.title+c.code+s.searchText).toLowerCase().includes(q))items.push(entry(c,i))
  })
  $('.results').innerHTML=items.join('')||`<p>${search?'没有匹配的知识点，试试「焦距」。':'还没有收藏。点击知识点右侧的书签即可保存。'}</p>`
  }}
