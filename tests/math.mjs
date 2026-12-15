@@ -71,3 +71,28 @@ for(let n=1;n<=20;n++){
 near(sum(3,j=>7-2*j),9)
 near(6*2**3,48);near(100*1.1**2,121)
 console.log('M12 term, sum and boundary checks passed')
+import probability from '../content/probability.mjs'
+const {binomial,central,choose}=vm.runInNewContext(readFileSync('ui/probability.js','utf8')+';({binomial,central,choose})')
+assert.equal(probability.sections.length,40)
+assert.equal(probability.drill.length,6)
+for(let n=1;n<=12;n++){
+ for(let i=0;i<=100;i++){
+  const p=i/100
+  let total=0,mean=0,variance=0
+  for(let k=0;k<=n;k++){
+   const prob=binomial(n,p,k)
+   total+=prob;mean+=prob*k;variance+=prob*(k-n*p)**2
+  }
+  near(total,1);near(mean,n*p);near(variance,n*p*(1-p))
+ }
+ near(sum(n+1,j=>choose(n,j-1)),2**n)
+}
+near(binomial(3,.8,2),.384);near(binomial(3,.8,1),.096)
+near(central(1),.682689492137);near(central(2),.954499736104);near(central(3),.997300203937)
+near(choose(5,2)/choose(8,2),5/14);near(choose(10,8),45)
+near(choose(5,3)*6,60);near(choose(4,2)*4*9,216)
+near(16+96+216+216+81,625)
+near((3+2-1)/6,2/3);near((1/6)/(3/6),1/3)
+near([1,3,5,7].reduce((s,x)=>s+(x-4)**2,0)/4,5)
+near((2*3+6)/4,3);near(300/500*50,30);near((.025+.035+.04)*10,1)
+console.log('M13: 1212 distributions, normal areas, counts and examples passed')

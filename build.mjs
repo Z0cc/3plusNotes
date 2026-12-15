@@ -33,6 +33,7 @@ for(const file of fs.readdirSync('content').filter(x=>x.endsWith('.mjs'))){
   for(const k of ['cue','note','explain','steps','warn','extra','example','table','proofIntro','proofStep'])if(item[k])item[k]=inline(item[k])
  }
  ch.order??=ch.sections.map((_,i)=>i)
+ if(ch.cards)ch.cards=ch.cards.map(([tex,label])=>[render(tex),label])
  chapters.push(ch)
 }
 const dir='node_modules/katex/dist/'
@@ -40,7 +41,7 @@ let css=read(dir+'katex.min.css').replace(/src:url\((fonts\/[^)]+\.woff2)\)[^;}]
 if(css.includes('url(fonts/'))throw Error('字体未内嵌')
 let html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fafaf9"><title>3+Notes</title><style>${css}\n${read('ui/base.css')}</style></head><body><header></header><main><noscript>${fallback(chapters)}</noscript></main><dialog></dialog><script>
 const {catalog,chapters,fracParts,ratios}=${JSON.stringify({catalog,chapters,fracParts,ratios}).replaceAll('<','\\u003c')}
-${['art','geometry','review','app'].map(x=>read('ui/'+x+'.js')).join('\n')}
+${['art','geometry','review','probability','app'].map(x=>read('ui/'+x+'.js')).join('\n')}
 </script><!-- KaTeX license
 ${read('node_modules/katex/LICENSE')} --></body></html>`
 fs.mkdirSync('docs',{recursive:true})

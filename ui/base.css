@@ -214,3 +214,22 @@ td .inline-math{font-size:16px}
 .answer{background:var(--pale);padding:12px;font-size:15px;margin-bottom:12px}
 .drill textarea{width:100%;height:165px;font:inherit}
 section:has(.seqPlot) table{font-variant-numeric:tabular-nums}
+.prob{border-block:1px solid var(--line);padding:14px clamp(10px,3vw,18px);margin:22px auto;max-width:510px;font-size:15px;font-variant-numeric:tabular-nums}
+.prob label{text-align:left;display:grid;grid-template-columns:6em minmax(0,1fr) 3em;align-items:center;gap:10px}
+.prob output{text-align:right;color:var(--blue);font-weight:600}
+.prob .result{text-align:center;margin-top:14px}
+.prob .result strong{display:block;font-size:20px;margin-block:10px;color:var(--blue)}
+.prob svg{display:block;width:100%;max-width:440px;margin:auto}
+.prob text{text-anchor:middle;fill:var(--fg);font-size:13px}
+.prob figcaption{color:var(--sub);font-size:13px;margin-top:14px;text-align:center}
+.metrics{display:flex;justify-content:space-evenly;font-size:13px;color:var(--sub)}
+.metrics span{flex:1;min-width:0}
+.metrics b{display:block;color:var(--fg);font-size:clamp(15px,4vw,20px)}
+.metrics span+span{border-left:1px solid var(--line)}
+.substitute{overflow-x:auto;font-size:21px;padding:8px}
+.pascal,.pascal div{display:flex;align-items:center}
+.pascal{padding-block:4px}
+.pascal small{width:32px;color:var(--sub)}
+.pascal div{flex:1;justify-content:center}
+.pascal span{width:11%;font-size:14px}
+.pascal.selected{background:var(--pale);color:var(--blue);font-weight:700;border-radius:6px}

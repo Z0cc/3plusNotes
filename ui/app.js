@@ -34,11 +34,11 @@ function header(id){
 }
 const entry=(c,i)=>`<a class="entry" href="#${c.id}/${i}"><i>${ico(c.module==='双曲线'?'curve':'book')}</i><div><b>${i===null?c.title:c.sections[i].name}</b><small>${catalog.find(x=>x.id===c.subject).title}　/　${c.module}　/　${c.code}${i===null?'':' · '+pad(c.sections[i].number??i+1)}</small></div>${ico('right')}</a>`.replace('/null"','"')
 function home(){
- const c=chapters.find(x=>x.id===get('last',''))||chapters.at(-1),last=get('last','')===c?.id
+ const c=chapters.find(x=>x.id===get('last',''))||chapters.find(x=>x.latest)||chapters.at(-1),last=get('last','')===c?.id
  return `<div class="home"><div class="intro"><div class="eyebrow">广东 3+证书高职高考</div><h1>学科知识库</h1><p>选择一门学科，按章节学习或快速查找公式。</p></div>
  <div class="shelf">${catalog.map((s,i)=>`<a href="#${s.id}" class="cover ${s.id}"><div class="coverHead"><div><h2>${s.title}</h2><em>${s.en}</em></div>${ico('arrow')}</div>${cover(s.id)}</a>`).join('')}</div>
  ${c?`<h3 class="blockTitle">${ico(last?'clock':'book')}${last?'继续阅读':'最新笔记'}</h3>${entry(c,null)}`:''}
- <footer>3+Notes　/　广东 3+证书学习笔记 <span>V0.3.0</span></footer></div>`
+ <footer>3+Notes　/　广东 3+证书学习笔记 <span>V0.4.0</span></footer></div>`
 }
 function modules(s,sidebar=false){
  return s.groups.map(([theme,...ms])=>`<div class="group"><h3>${theme}</h3>${ms.map(m=>{
@@ -62,7 +62,7 @@ function section(s,i){
  <p>${s.cue||''}</p>
  ${s.formulas?.length?`<div class="formula"><div>${eqs(s.formulas)}</div><button data-reveal>点击查看公式</button></div>`:''}
  <p>${s.note||''}</p>
- ${mode==='full'?`${s.chart?diagram(s.chart):''}<p>${s.explain||''}</p>
+ ${mode==='full'?`${s.widget?lab(s.widget):''}${s.chart?diagram(s.chart):''}<p>${s.explain||''}</p>
  ${s.example?`<div class="example"><h4>例题 <span>解题步骤</span></h4><b>${s.example}</b><ol>${s.steps.map(x=>'<li>'+x+'</li>').join('')}</ol></div>`:''}
  ${s.extra?`<p>${s.extra}</p>`:''}
  ${s.derivation?`<details><summary>${s.proofTitle}</summary>${s.proofIntro.map(x=>'<p>'+x+'</p>').join('')}${eqs(s.derivation.slice(0,1))}<p>${s.proofStep}</p>${eqs(s.derivation.slice(1))}</details>`:''}`:''}
@@ -103,7 +103,7 @@ function render(index,keep=false){
  document.title=(current?.title||s?.title||'学科知识库')+' · 3+Notes'
  main.innerHTML=current?article(current,s):s?subject(s):home()
  if(!current){scrollTo(0,0);return}
- initDrill(current);initDemo();initStudy();save('last',id)
+ initProbability();initDrill(current);initDemo();initStudy();save('last',id)
  const pos=get('position:'+id+mode,{i:0,y:0}),target=index??(n===undefined?null:+n)
  if(index===-1){scrollTo(0,0);track=true;mark()}
  else if(target!==null&&current.sections[target])jump(target)

@@ -10,7 +10,7 @@ function drillView(c){
  return `<div class="drill"><div class="row"><strong aria-live="polite"></strong><button data-show>显示公式</button></div>
  <progress max="${c.drill.length}" value="0" aria-label="默写进度"></progress>
  ${c.drill.map(([id,name,other],i)=>`<div class="task"><div class="row"><label><input type="checkbox" value="${id}">${pad(i+1)}　${name}</label><button aria-expanded="false" aria-label="核对${name}">核对</button></div>
- <div hidden class="answer">${eqs([id,other].filter(x=>x!=null).flatMap(x=>c.sections[x].formulas))}<p>${c.sections[id].note}</p>${id===26?'<p>展开 → 乘公比 → 对齐同次幂 → 相减求和 → 除以左边的系数。</p>':''}<a href="#${c.id}/${id}">回看例题 →</a></div></div>`).join('')}
+ <div hidden class="answer">${eqs(c.cards?.[i]?[c.cards[i][0]]:[id,other].filter(x=>x!=null).flatMap(x=>c.sections[x].formulas))}<p>${c.cards?.[i]?.[1]??(c.cards?c.sections[id].cue:c.sections[id].note)}</p>${id===26?'<p>展开 → 乘公比 → 对齐同次幂 → 相减求和 → 除以左边的系数。</p>':''}<a href="#${c.id}/${id}">回看例题 →</a></div></div>`).join('')}
  <div class="row"><button data-reset>重新开始抽查</button><button data-copy>复制打卡结果</button></div><small role="status"></small><textarea hidden readonly aria-label="打卡结果"></textarea></div>`
 }
 function initDrill(c){
@@ -27,7 +27,7 @@ function initDrill(c){
  }
  const set=(b,open)=>{
   b.parentElement.nextElementSibling.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'收起':'核对'
-  box.querySelector('[data-show]').textContent=buttons.every(x=>x.getAttribute('aria-expanded')==='true')?'收起公式':'显示公式'
+  box.querySelector('[data-show]').textContent=buttons.every(x=>x.getAttribute('aria-expanded')==='true')?'全部隐藏':'显示公式'
  }
  sync()
  box.onchange=sync

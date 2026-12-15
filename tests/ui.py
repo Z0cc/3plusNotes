@@ -26,7 +26,7 @@ with sync_playwright() as p:
   check()
   for subject in ['cn','en']:
    click('.'+subject);assert '待整理' in a.inner_text('main');click('.back')
-  click('.math');assert a.locator('.pending').count()==10
+  click('.math');assert a.locator('.pending').count()==9
   click('.ready[href="#hyperbola"]');assert a.locator('section').count()==29
   assert a.locator('.eq .katex').count()==75
   assert a.evaluate("Array.from(document.querySelectorAll('.geo span')).every(e=>e.getBoundingClientRect().width>0)")
