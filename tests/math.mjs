@@ -50,3 +50,24 @@ near(2*4-2,6);near(8**2-4*16,0)
 for(const m of [-4,-2,-1.5,0,0.75,1,2])assert.equal((m-1)*(m+2)<0,m>-2&&m<1)
 for(const v of [-1,1])near(Math.hypot(4.2+v*5,Math.sqrt(15.36)),v===1?10:4)
 console.log('M16 order, examples and parameter bounds passed')
+import seq from '../content/sequences.mjs'
+assert.equal(seq.sections.length,37)
+assert.equal(seq.drill.length,15)
+const sum=(n,f)=>Array.from({length:n},(_,j)=>f(j+1)).reduce((x,y)=>x+y,0)
+for(let n=1;n<=20;n++){
+ near(sum(n,j=>4*j-1),2*n*n+n)
+ near(sum(n,j=>2**j-(2*j-1)),2*(2**n-1)-n*n)
+ near(sum(n,j=>1/(j*(j+1))),n/(n+1))
+ near(sum(n,j=>j*2**(j-1)),(n-1)*2**n+1)
+ near(sum(n,j=>[2,-1,.5][(j-1)%3]),Math.floor(n/3)*1.5+[0,2,1][n%3])
+ near(sum(n,j=>j*j),n*(n+1)*(2*n+1)/6)
+ near(sum(n,j=>j**3),(n*(n+1)/2)**2)
+ near(sum(n,j=>2*3**(j-1)-2*j),3**n-1-n*(n+1))
+ for(const q of [-2,-1,.5,1,2,3]){
+  near(sum(n,j=>2*q**(j-1)),q===1?2*n:2*(q**n-1)/(q-1))
+  near(sum(n,j=>2+(j-1)*q),2*n+n*(n-1)*q/2)
+ }
+}
+near(sum(3,j=>7-2*j),9)
+near(6*2**3,48);near(100*1.1**2,121)
+console.log('M12 term, sum and boundary checks passed')

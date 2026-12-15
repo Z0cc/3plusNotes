@@ -1,6 +1,6 @@
-# 3+Notes · 0.2.0
+# 3+Notes · 0.3.0
 
-广东 3+证书的中文学习笔记原型。首页选择数学，再从解析几何进入双曲线。语文、英语和其他数学章节仍待整理。未连接服务器或分析平台。
+广东 3+证书的中文学习笔记原型。首页选择数学，选择数列或解析几何中的双曲线。语文、英语和其他数学章节仍待整理。未连接服务器或分析平台。
 
 ## 直接打开
 
@@ -14,7 +14,7 @@ python3 -m http.server 8000 --directory docs
 
 ## 维护
 
-用 Node.js 22 或更新版本和 npm。初次执行 npm ci。修改后执行 npm run build，生成 docs/index.html。项目采用结构化 JavaScript 内容模块与原生浏览器组件，构建阶段调用 KaTeX，并将 WOFF2 一并打包。在章节很少时，单文件便于离线传递，免去前端框架和运行时依赖。构建会重新打包静态文件，无需重写页面。章节增多后可按学科拆包。未来在获得发布许可并确认素材许可后，可将 GitHub Pages 来源设为主分支 /docs。本版仅供本地试用。
+用 Node.js 22 或更新版本和 npm。初次执行 npm ci。修改后执行 npm run build，生成 docs/index.html。项目采用结构化 JavaScript 内容模块与原生浏览器组件，构建阶段调用 KaTeX，并将 WOFF2 一并打包。在章节很少时，单文件便于离线传递，免去前端框架和运行时依赖。构建会重新打包静态文件，无需重写页面。章节增多后可按学科拆包。本站通过 GitHub Pages 从 main 分支的 docs 目录发布。
 
 1. 在 content/catalog.json 找到学科，groups 的每个数组第一项为分类标题，其余为模块名。新增语文或英语时先填入相应分组。
 2. 新建 content/你的章节名.mjs，参考下方模板。id 用唯一的英文、数字和短横线，subject 为 cn、math 或 en，module 需与目录完全一致。只有可信维护者可以提交可执行模块。内容字段使用受信任文本，不要直接粘贴外部 HTML。
@@ -43,3 +43,5 @@ export default {
 行内数学用美元符号包裹。例如在内容模块中写 `` example: String.raw`已知 $\dfrac{x^2}{9}-\dfrac{y^2}{16}=1$，求焦距。` ``。普通引号字符串里的反斜杠需要双写。执行 python tests/fractions.py 检查分式，需安装 Chromium 与 WebKit。
 
 M16 总复习版包括 26 节、三种圆锥曲线对照、考前速记与题目识别路线。book.order 控制阅读顺序，数组下标作为永久链接 ID。添加新内容时追加后登记显示顺序，勿根据显示节号推断下标。运行 python tests/m16.py 和 WEBKIT=1 python tests/m16.py 检查两个新交互图及链接。
+
+M12 数列见 content/sequences.mjs。每条 add 依次写星级、名称和分行内容。drill 引用数组下标，新增条目请保持旧下标稳定。运行 python tests/sequences.py 检查两种引擎下的章节、打卡与速查功能。

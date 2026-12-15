@@ -202,3 +202,15 @@ td .inline-math{font-size:16px}
 .conics figure{padding:5px}
 .geo span{font-size:13px}
 @media(max-width:500px){th,td{padding:7px 4px;font-size:13px}.shortcuts{gap:6px 13px}.conics figure{margin:7px 0}}
+.seqPlot{max-width:450px;margin:18px auto}
+.seqPlot svg{width:100%;fill:var(--sub);font-size:13px;text-anchor:middle}
+.seqPlot text:first-of-type{text-anchor:start}
+.drill progress{width:100%;height:9px;accent-color:var(--blue);margin-bottom:16px}
+.drill button,.drill a{color:var(--blue)}
+.drill label{display:flex;align-items:center;gap:10px;min-height:54px;cursor:pointer;flex:1;font-size:15px}
+.drill input{width:20px;height:20px;accent-color:var(--blue);margin:0;flex-shrink:0}
+.task{border-bottom:1px solid var(--line)}
+.task button{flex-shrink:0}
+.answer{background:var(--pale);padding:12px;font-size:15px;margin-bottom:12px}
+.drill textarea{width:100%;height:165px;font:inherit}
+section:has(.seqPlot) table{font-variant-numeric:tabular-nums}

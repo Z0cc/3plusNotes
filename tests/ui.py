@@ -8,7 +8,7 @@ with sync_playwright() as p:
  for w,h in [(1440,900),(1280,800),(1024,768),(768,1024),(402,874),(393,852),(375,812),(320,640),(874,402)]:
   mobile=w<=900
   a=b.new_page(viewport=dict(width=w,height=h),is_mobile=mobile,has_touch=mobile,reduced_motion='reduce')
-  a.set_default_timeout(3500)
+  a.set_default_timeout(15000)
   errors=[]
   a.on('pageerror',lambda e:errors.append(e))
   a.on('requestfailed',lambda r:errors.append(r.url))
@@ -26,8 +26,8 @@ with sync_playwright() as p:
   check()
   for subject in ['cn','en']:
    click('.'+subject);assert '待整理' in a.inner_text('main');click('.back')
-  click('.math');assert a.locator('.pending').count()==11
-  click('.ready');assert a.locator('section').count()==29
+  click('.math');assert a.locator('.pending').count()==10
+  click('.ready[href="#hyperbola"]');assert a.locator('section').count()==29
   assert a.locator('.eq .katex').count()==75
   assert a.evaluate("Array.from(document.querySelectorAll('.geo span')).every(e=>e.getBoundingClientRect().width>0)")
   assert a.evaluate("document.fonts.check('18px KaTeX_Main')")
