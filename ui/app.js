@@ -38,10 +38,12 @@ function home(){
  return `<div class="home"><div class="intro"><div class="eyebrow">广东 3+证书高职高考</div><h1>学科知识库</h1><p>选择一门学科，按章节学习或快速查找公式。</p></div>
  <div class="shelf">${catalog.map((s,i)=>`<a href="#${s.id}" class="cover ${s.id}"><div class="coverHead"><div><h2>${s.title}</h2><em>${s.en}</em></div>${ico('arrow')}</div>${cover(s.id)}</a>`).join('')}</div>
  ${c?`<h3 class="blockTitle">${ico(last?'clock':'book')}${last?'继续阅读':'最新笔记'}</h3>${entry(c,null)}`:''}
- <footer>3+Notes　/　广东 3+证书学习笔记 <span>V0.4.0</span></footer></div>`
+ <footer>3+Notes　/　广东 3+证书学习笔记 <span>V0.5.0</span></footer></div>`
 }
 function modules(s,sidebar=false){
  return s.groups.map(([theme,...ms])=>`<div class="group"><h3>${theme}</h3>${ms.map(m=>{
+ const linked=chapters.find(c=>c.subject===s.id&&Object.hasOwn(c.aliases||{},m))
+ if(linked)return `<a class="ready subchapter" href="#${linked.id}/${linked.aliases[m]}">${m}<small>${pad(linked.aliases[m]+1)} ${ico('right')}</small></a>`
  let cs=chapters.filter(c=>c.module===m&&c.subject===s.id)
  return cs.length?cs.map(c=>`<a class="ready" href="#${c.id}">${cs.length>1?c.title:m}<small>${c.code} ${ico('right')}</small></a>`).join(''):`<div class="pending">${m}<small>待整理</small></div>`
  }).join('')}</div>`).join('')
@@ -62,13 +64,14 @@ function section(s,i){
  <p>${s.cue||''}</p>
  ${s.formulas?.length?`<div class="formula"><div>${eqs(s.formulas)}</div><button data-reveal>点击查看公式</button></div>`:''}
  <p>${s.note||''}</p>
- ${mode==='full'?`${s.widget?lab(s.widget):''}${s.chart?diagram(s.chart):''}<p>${s.explain||''}</p>
+ ${mode==='full'?`${s.figure?analyticView(s.figure):''}${s.widget?lab(s.widget):''}${s.chart?diagram(s.chart):''}<p>${s.explain||''}</p>
  ${s.example?`<div class="example"><h4>例题 <span>解题步骤</span></h4><b>${s.example}</b><ol>${s.steps.map(x=>'<li>'+x+'</li>').join('')}</ol></div>`:''}
  ${s.extra?`<p>${s.extra}</p>`:''}
  ${s.derivation?`<details><summary>${s.proofTitle}</summary>${s.proofIntro.map(x=>'<p>'+x+'</p>').join('')}${eqs(s.derivation.slice(0,1))}<p>${s.proofStep}</p>${eqs(s.derivation.slice(1))}</details>`:''}`:''}
  ${s.table&&(mode==='full'||s.quickTable)?`<table>${s.table.map((r,j)=>'<tr>'+r.map(x=>j?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')}</table>`:''}
  ${s.plot&&mode==='full'?sequencePlot():''}${s.drill?drillView(current):''}
- ${s.warn&&mode==='full'?`<p class="warn"><b>易错点</b>　${s.warn}</p>`:''}</section>`
+ ${s.warn&&mode==='full'?`<p class="warn"><b>易错点</b>　${s.warn}</p>` :''}
+ ${s.refs?`<div class="related">${s.refs.map(([id,j,label])=>`<a href="#${id}/${j}">↗ ${label}</a>`).join('')}</div>`:''}</section>`
 }
 function article(c,s){
  return `<div class="reader"><aside class="left"><a class="back" href="#${s.id}">${ico('back')}${s.title}目录</a>${modules(s,true)}</aside>
@@ -103,7 +106,7 @@ function render(index,keep=false){
  document.title=(current?.title||s?.title||'学科知识库')+' · 3+Notes'
  main.innerHTML=current?article(current,s):s?subject(s):home()
  if(!current){scrollTo(0,0);return}
- initProbability();initDrill(current);initDemo();initStudy();save('last',id)
+ initAnalytic();initProbability();initDrill(current);initDemo();initStudy();save('last',id)
  const pos=get('position:'+id+mode,{i:0,y:0}),target=index??(n===undefined?null:+n)
  if(index===-1){scrollTo(0,0);track=true;mark()}
  else if(target!==null&&current.sections[target])jump(target)

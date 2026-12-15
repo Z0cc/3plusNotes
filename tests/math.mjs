@@ -96,3 +96,49 @@ near((3+2-1)/6,2/3);near((1/6)/(3/6),1/3)
 near([1,3,5,7].reduce((s,x)=>s+(x-4)**2,0)/4,5)
 near((2*3+6)/4,3);near(300/500*50,30);near((.025+.035+.04)*10,1)
 console.log('M13: 1212 distributions, normal areas, counts and examples passed')
+import analytic from '../content/analytic.mjs'
+assert.equal(analytic.sections.length,74)
+assert.equal(analytic.drill.length,12)
+for(const [i,item] of analytic.sections.entries()){
+ if(i<71){assert.equal(item.number,i+1);assert(item.steps.length>=2)}
+ for(const [id,j] of item.refs||[])assert((id==='analytic'?analytic:ch).sections[j])
+}
+const {analyticDraw}=vm.runInNewContext(readFileSync('ui/analytic.js','utf8')+';({analyticDraw})')
+for(let i=0;i<=60;i++){
+ const d=i/10,[svg,label]=analyticDraw('circle',d)
+ assert(!/NaN|Infinity/.test(svg))
+ if(d<5){
+  const h=Math.sqrt(25-d*d)
+  near(Math.hypot(d,h),5)
+  assert(label.includes('整弦 ≈ '+Number((2*h).toFixed(2))))
+  assert(label.includes('面积 ≈ '+Number((d*h).toFixed(2))))
+ }else assert(label.includes(d===5?'相切':'相离'))
+}
+for(let b=1;b<=4;b++){
+ const c=Math.sqrt(25-b*b)
+ near(2*Math.hypot(b,c),10)
+ assert(analyticDraw('ellipse',b)[1].includes('焦距 ≈ '+Number((2*c).toFixed(2))))
+}
+for(let t=-2;t<=3;t++)assert(analyticDraw('area',t)[1].includes('面积＝'+(4-t)*4))
+for(let i=0;i<4;i++){
+ const [svg]=analyticDraw('para',i)
+ const s=i%2?-1:1
+ assert(svg.includes('cx="'+(165+(i<2?40*s:0))+'" cy="'+(135-(i<2?0:40*s))+'"'))
+ for(let j=-8;j<=8;j++){
+  const u=s*j*j/8
+  near(Math.hypot(u-2*s,j),Math.abs(u+2*s))
+ }
+}
+const dist=(a,b,c,x,y)=>Math.abs(a*x+b*y+c)/Math.hypot(a,b)
+near(dist(3,4,-1,1,2),2);near(dist(3,4,-25,0,0),5)
+for(const m of [-15,15])near(dist(3,4,m,0,0),3)
+for(const [a,b,c0] of [[1,0,-3],[7,-24,75]]){
+ near(dist(a,b,c0,0,0),3);near(dist(a,b,c0,3,4),0)
+}
+near(Math.sqrt(16+36+48)/2,5);near(Math.hypot(6,8)/2,5)
+near(Math.sqrt(169-25),12);near(8*3/2,12)
+for(const m of [0,1,1.1,8,9,9.99,10,11])assert.equal(m-1>0&&m-1<9,m>1&&m<10)
+near(1/9*9,1);near(4**2/16-0,1);near(9/16,(3/4)**2)
+near(Math.sqrt(60+(5-3)**2),8);near(Math.sqrt(16*7+(-7+4)**2),11)
+near(8*4/2,16);near(8*5/2,20);near(Math.sqrt(25-4*6),1)
+console.log('M11: references, diagrams, tangencies, examples and boundary checks passed')

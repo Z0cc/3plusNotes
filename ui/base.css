@@ -233,3 +233,13 @@ section:has(.seqPlot) table{font-variant-numeric:tabular-nums}
 .pascal div{flex:1;justify-content:center}
 .pascal span{width:11%;font-size:14px}
 .pascal.selected{background:var(--pale);color:var(--blue);font-weight:700;border-radius:6px}
+.left .subchapter{background:none;font-weight:400;font-size:14px;padding-left:12px}
+.related{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:14px}
+.related a,td a{display:inline-flex;align-items:center;color:var(--blue);min-height:44px;font-size:14px}
+.analyticFig{max-width:480px;margin:20px auto}
+.analyticFig label{display:grid;grid-template-columns:auto minmax(0,1fr) 32px;gap:12px;align-items:center;font-size:14px}
+.analyticFig .switch{display:inline-flex}
+.analyticFig text{font-size:14px;text-anchor:middle}
+.analyticFig svg{fill:var(--sub)}
+.analyticFig figcaption{min-height:3.4em;font-size:14px}
+.flips{color:var(--sub)}
