@@ -76,7 +76,7 @@ function section(s,i){
 }
 function article(c,s){
  return `<div class="reader"><aside class="left"><a class="back" href="#${s.id}">${ico('back')}${s.title}目录</a>${modules(s,true)}</aside>
- <article><div class="mobile row"><a class="back" href="#${s.id}">${ico('back')}${s.title}目录</a><button data-act="toc">${ico('list')} 本章目录</button></div>
+ <article data-chapter="${c.id}"><div class="mobile row"><a class="back" href="#${s.id}">${ico('back')}${s.title}目录</a><button data-act="toc">${ico('list')} 本章目录</button></div>
  <div class="eyebrow">${c.code}　/　${c.module}</div><h1>${c.title}</h1>
  ${c.id==='hyperbola'?`<small>26 节知识点 · 3 份复习资料 · 星级仅表示复习建议</small><nav class="shortcuts"><a href="#hyperbola/7">渐近线</a><a href="#hyperbola/10">离心率</a><a href="#hyperbola/28">考前速记</a><a href="#hyperbola/5">读题路线</a></nav>`:''}
  ${c.links?`<small>${c.summary}${c.subject==='math'?' · 星级仅表示复习建议':''}</small><nav class="shortcuts">${c.links.map(([i,label])=>`<a href="#${c.id}/${i}">${label}</a>`).join('')}</nav>`:''}

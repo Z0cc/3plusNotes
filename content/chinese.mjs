@@ -114,7 +114,7 @@ const check={name:'交卷前格式检查',items:[
 '结尾符合文体和语气。',
 '署名靠右，日期另起一行。',
 '再看一遍题目，代表谁写就用谁的身份落款。']}
-export default {id:'chinese',subject:'cn',latest:true,module:'应用文写作',code:'C01',title:'九种应用文格式速查',
+export default {id:'chinese',subject:'cn',module:'应用文写作',code:'C01',title:'九种应用文格式速查',
  sections:[...genres,guide,check].map(s=>({...s,cn:true})),order:[9,0,1,2,3,4,5,6,7,8,10],
  links:[[9,'选文体'],[3,'请示'],[5,'招领与寻物'],[8,'借条'],[10,'交卷检查']],
  summary:'9 种文体 · 10 份模板 · 7 项自查',

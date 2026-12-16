@@ -305,3 +305,10 @@ section:has(.seqPlot) table{font-variant-numeric:tabular-nums}
 .lostFound>*,.money span{border-top:1px solid var(--line);padding:9px 0}
 @media(max-width:500px){.paper{font-size:17px}.lostFound{font-size:14px}.paper .signature{padding-right:0}}
 .reader .tools{box-shadow:0 -4px 0 var(--bg)}
+
+[data-chapter="trig"] table{display:block;overflow-x:auto;max-width:100%}
+[data-chapter="trig"] tbody{display:table;width:100%}
+@media(max-width:500px){
+ [data-chapter="trig"] td .inline-math{font-size:14px}
+ [data-chapter="trig"] td,[data-chapter="trig"] th{padding:8px 3px}
+}
