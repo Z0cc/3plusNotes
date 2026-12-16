@@ -116,7 +116,7 @@ sections.push({name:'题目条件与第一步',group:groups[28],quickTable:true,
 for(const [i,...ids] of [[0,16,1],[5,11],[12,11,16],[13,14,15],[14,10,13],[20,18,19],[23,21,24,16],[25,21]]){
  sections[i].refs=ids.map(j=>['trig',j,sections[j].name])
 }
-export default {id:'trig',subject:'math',module:'三角函数',code:'M04–06',latest:true,title:'三角函数公式速记',
+export default {id:'trig',subject:'math',module:'三角函数',code:'M04–06',title:'三角函数公式速记',
  aliases:{解三角形:17,平面向量:21,复数:27,考场公式选择:28},sections,
  levels:{3:'核心必背',2:'常规应用',1:'理解即可'},
  summary:'28 个知识点 · 20 条选式提示 · 6 句口诀',

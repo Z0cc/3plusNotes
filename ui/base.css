@@ -312,3 +312,9 @@ section:has(.seqPlot) table{font-variant-numeric:tabular-nums}
  [data-chapter="trig"] td .inline-math{font-size:14px}
  [data-chapter="trig"] td,[data-chapter="trig"] th{padding:8px 3px}
 }
+.powerFig .switch,.plotTitle{display:inline-flex;justify-content:center}
+.powerFig .switch button{min-height:44px}
+.powerFig .plotTitle{display:flex;gap:20px;align-items:baseline;font:20px Georgia,serif;margin-top:12px}
+.powerFig svg svg{width:278px;height:278px;overflow:hidden}
+.powerFig figcaption{color:var(--sub)}
+[data-chapter="powers"] td{width:50%}

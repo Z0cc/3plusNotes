@@ -65,7 +65,7 @@ function section(s,i){
  <p>${s.cue||''}</p>
  ${s.formulas?.length?`<div class="formula"><div>${eqs(s.formulas)}</div><button data-reveal>点击查看公式</button></div>`:''}
  <p>${s.note||''}</p>
- ${mode==='full'?`${s.figure?analyticView(s.figure):''}${s.widget?lab(s.widget):''}${s.chart?diagram(s.chart):''}<p>${s.explain||''}</p>
+ ${mode==='full'?`${s.powerPlot?powerPlot(s.powerPlot):''}${s.figure?analyticView(s.figure):''}${s.widget?lab(s.widget):''}${s.chart?diagram(s.chart):''}<p>${s.explain||''}</p>
  ${s.example?`<div class="example"><h4>例题 <span>解题步骤</span></h4><b>${s.example}</b><ol>${s.steps.map(x=>'<li>'+x+'</li>').join('')}</ol></div>`:''}
  ${s.extra?`<p>${s.extra}</p>`:''}
  ${s.derivation?`<details><summary>${s.proofTitle}</summary>${s.proofIntro.map(x=>'<p>'+x+'</p>').join('')}${eqs(s.derivation.slice(0,1))}<p>${s.proofStep}</p>${eqs(s.derivation.slice(1))}</details>`:''}`:''}
@@ -143,6 +143,12 @@ document.addEventListener('click',e=>{
  if(a){dialog.close();if(a.hash===location.hash){e.preventDefault();if(a.hash.includes('/'))jump(+a.hash.split('/')[1]);else scrollTo(0,0)}return}
  const b=e.target.closest('button')
  if(!b)return
+ if(b.dataset.base){
+  const fig=b.closest('.powerFig')
+  fig.innerHTML=new DOMParser().parseFromString(powerPlot(fig.dataset.kind,+b.dataset.base),'text/html').querySelector('figure').innerHTML
+  fig.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  return
+ }
  const {act,mode:m,star}=b.dataset
  if(act==='theme'){dark=!dark;save('dark',dark);theme()}
  if(act==='close')dialog.close()
