@@ -287,3 +287,21 @@ section:has(.seqPlot) table{font-variant-numeric:tabular-nums}
  .writing h2 span{font-size:13px}
  .writing .flow{gap:2px 6px}
 }
+
+/* Chinese practical writing */
+.cnIndex a{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line);padding:13px 0;align-items:center}
+.cnIndex strong,.lostFound a,.cnLine strong,.paper .slot{color:var(--blue)}
+.cnIndex span{grid-column:1/-1;font-size:15px}
+.cnIndex small{color:var(--sub)}
+.paper,.rhyme{background:var(--box);border:1px solid var(--line);border-radius:6px;padding:22px clamp(14px,4vw,34px);font:18px/1.95 "Songti SC","Noto Serif CJK SC",serif;overflow-wrap:anywhere}
+.paper .notice{margin-bottom:.65em}
+.paper .indent{text-indent:2em}
+.paper .signature{padding-right:1em}
+.rhyme{text-align:center}
+.cnLine{display:grid;grid-template-columns:3em 1fr;padding:12px 0;border-top:1px solid var(--line)}
+.lostFound,.money{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;font-size:15px}
+.money{grid-template-columns:repeat(7,1fr);margin-bottom:15px;text-align:center}
+.money b{display:block;font-size:18px}
+.lostFound>*,.money span{border-top:1px solid var(--line);padding:9px 0}
+@media(max-width:500px){.paper{font-size:17px}.lostFound{font-size:14px}.paper .signature{padding-right:0}}
+.reader .tools{box-shadow:0 -4px 0 var(--bg)}

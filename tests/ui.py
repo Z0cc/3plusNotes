@@ -25,7 +25,7 @@ with sync_playwright() as p:
    check()
   check()
   for subject in ['cn']:
-   click('.'+subject);assert '待整理' in a.inner_text('main');click('.back')
+   click('.'+subject);assert '应用文写作' in a.inner_text('main');click('.back')
   click('.math');assert a.locator('.pending').count()==5
   click('.ready[href="#hyperbola"]');assert a.locator('section').count()==29
   assert a.locator('.eq .katex').count()==75

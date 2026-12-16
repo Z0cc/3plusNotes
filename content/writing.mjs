@@ -184,7 +184,7 @@ const guide={name:'先分清写给谁',guide:[
 ],directory:lessons.map(l=>[l.name,l.order])}
 const sections=[...lessons,...review,check,guide]
 guide.number='导读'
-export default {id:'writing',latest:true,subject:'en',module:'应用文写作',code:'E01',title:'十种应用文结构速查',sections,order:[17,...Array.from({length:17},(_,i)=>i)],
+export default {id:'writing',subject:'en',module:'应用文写作',code:'E01',title:'十种应用文结构速查',sections,order:[17,...Array.from({length:17},(_,i)=>i)],
  summary:'10 种文体 · 20 个开头 · 10 篇原创样文 · 40 条易错表达',
  intro:'先找收件人，再看题目要你做什么。开头 A、B 选一个，把【】替换成题目内容，别把括号抄进正文。',
  links:[[17,'选文体'],[0,'开头与样文'],[10,'改错练习'],[16,'交卷检查']],

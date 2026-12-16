@@ -59,7 +59,7 @@ function toc(c){return c.order.map(i=>{
 const eqs=a=>a.map(e=>`<div class="eq" tabindex="0">${e}</div>`).join('')
 function section(s,i){
  const key=current.id+'/'+i
- if(current.id==='writing')return `<section class="writing" id="s${i}">${s.group?`<div class="eyebrow">${s.group}</div>`:''}<div class="row"><h2><span>${i<10?'DAY '+pad(i+1):pad(s.number??i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>${writingContent(s,i,mode==='quick')}</section>`
+ if(current.subject!=='math')return `<section class="writing" id="s${i}">${s.group?`<div class="eyebrow">${s.group}</div>`:''}<div class="row"><h2><span>${!s.cn&&i<10?'DAY '+pad(i+1):pad(s.number??i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>${writingContent(s,i,mode==='quick')}</section>`
  return `<section id="s${i}">${s.group?`<div class="eyebrow">${s.group}</div>`:""}<div class="row"><h2><span>${pad(s.number??i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>
   ${s.level?`<small class="priority">${'★'.repeat(s.level)}　${current.levels?.[s.level] || (s.level===3?'必须背诵':s.level===2?'熟悉应用':s.number>=22?'拓展 · 考试范围待核实':'理解即可')}</small>`:''}
  <p>${s.cue||''}</p>
@@ -81,7 +81,7 @@ function article(c,s){
  ${c.id==='hyperbola'?`<small>26 节知识点 · 3 份复习资料 · 星级仅表示复习建议</small><nav class="shortcuts"><a href="#hyperbola/7">渐近线</a><a href="#hyperbola/10">离心率</a><a href="#hyperbola/28">考前速记</a><a href="#hyperbola/5">读题路线</a></nav>`:''}
  ${c.links?`<small>${c.summary}${c.subject==='math'?' · 星级仅表示复习建议':''}</small><nav class="shortcuts">${c.links.map(([i,label])=>`<a href="#${c.id}/${i}">${label}</a>`).join('')}</nav>`:''}
  <p>${c.intro}</p>
- <div class="tools row"><div class="switch">${['完整笔记',c.subject==='en'?'结构速查':'公式速查'].map((x,i)=>`<button aria-pressed="${mode===(i?'quick':'full')}" data-mode="${i?'quick':'full'}">${x}</button>`).join('')}</div>${c.id==='writing'?(mode==='full'?'<button data-samples>遮住样文</button>':''):`<button data-act="mask">${ico('eye')}隐藏公式</button>`}</div>
+ <div class="tools row"><div class="switch">${['完整笔记',c.subject!=='math'?'结构速查':'公式速查'].map((x,i)=>`<button aria-pressed="${mode===(i?'quick':'full')}" data-mode="${i?'quick':'full'}">${x}</button>`).join('')}</div>${c.subject!=='math'?(mode==='full'?'<button data-samples>遮住样文</button>':''):`<button data-act="mask">${ico('eye')}隐藏公式</button>`}</div>
  ${c.order.map(i=>section(c.sections[i],i)).join('')}<p class="source">${c.source}</p><a class="back" href="#${s.id}">${ico('back')}返回${s.title}目录</a></article>
  <aside class="right"><h3>本页目录</h3>${toc(c)}<button data-act="top">↑　回到顶部</button></aside></div>`
 }
@@ -107,7 +107,7 @@ function render(index,keep=false){
  document.title=(current?.title||s?.title||'学科知识库')+' · 3+Notes'
  main.innerHTML=current?article(current,s):s?subject(s):home()
  if(!current){scrollTo(0,0);return}
- if(current.id==='writing')initWriting()
+ if(current.subject!=='math')initWriting()
  initAnalytic();initProbability();initDrill(current);initDemo();initStudy();save('last',id)
  const pos=get('position:'+id+mode,{i:0,y:0}),target=index??(n===undefined?null:+n)
  if(index===-1){scrollTo(0,0);track=true;mark()}

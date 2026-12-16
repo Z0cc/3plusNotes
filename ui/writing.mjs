@@ -3,6 +3,17 @@ export function writingContent(s,i,quick=false,offline=false){
  const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const flow=t=>esc(t).split(' → ').map(x=>`<span>${x}</span>`).join('<i aria-hidden="true">→</i>')
  const jump=(id,t)=>offline?esc(t):`<a href="#writing/${id}">${esc(t)}</a>`
+ if(s.cn&&!s.items){
+  if(s.directory)return `<div class="cnIndex">${s.directory.map(([n,sal,a,b],j)=>`<a href="#chinese/${j}"><strong>${n}</strong><small>称呼 · ${sal}</small><span>${a} → ${b}</span></a>`).join('')}</div><h3>考前口诀</h3><div class="rhyme">${s.rhyme.join('<br>')}</div>`
+  const fill=t=>esc(t).replace(/【[^】]+】/g,'<span class="slot">$&</span>')
+  const paper=(m,j)=>`<details class="model" open><summary>${s.models.length===1?'格式模板':j?'借物模板':'借钱模板'}</summary><div class="paper"><div class="notice">${fill(s.title)}</div>${m.split('\n').map(line=>`<div class="${line.startsWith('@')?'flush':line.startsWith('>')?'signature':'indent'}">${fill(line.replace(/^[@>]/,''))}</div>`).join('')}</div></details>`
+  const lines=(label,t)=>`<div class="cnLine"><strong>${label}</strong><div>${t.split('｜').map(fill).join('<br>')}</div></div>`
+  return `<p class="clue">${s.clue}</p>${quick?'':s.models.map(paper).join('')}
+  ${lines('称呼',s.sal)}${lines('开头',s.opening)}${lines('结尾',s.closing)}
+  <p class="warn"><b>易错点</b>　${s.tip}</p>
+  ${s.compare?`<h3>招领与寻物怎么分？</h3><div class="lostFound"><b>对照</b><b>招领启事</b><a href="#chinese/6">寻物启事</a>${s.compare.flat().map(x=>'<span>'+x+'</span>').join('')}</div>`:''}
+  ${s.digits?`<h3>人民币大写速记</h3><div class="money">${[...s.digits].map((x,k)=>`<span>${k<10?k:'十百千万'[k-10]}<b>${x}</b></span>`).join('')}</div>${s.amounts.join('<br>')}`:''}`
+ }
  if(s.guide)return `<ul class="audience">${s.guide.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <h3 class="genreTitle">十种文体速查</h3><div class="genres">${s.directory.map(([n,t],j)=>`<div>${jump(j,n)}<div class="flow">${flow(t)}</div></div>`).join('')}</div>`
  if(s.pairs)return `<p class="pairHint">结合题意判断哪里需要改。${offline?'':'点开原句，核对参考写法和原因。'}</p>
@@ -18,6 +29,7 @@ export function writingContent(s,i,quick=false,offline=false){
  <p class="warn"><b>换题时怎么改</b>　${esc(s.tip)}</p>`}`
 }
 export function initWriting(){
+ const cn=current.subject==='cn',storeKey=cn?'proofread:cn':'proofread'
  const models=all('.model'),toggle=$('[data-samples]')
  const keepPosition=fn=>{
   const el=$('#s'+active)
@@ -26,7 +38,7 @@ export function initWriting(){
   if(el&&top<220)scrollBy(0,el.getBoundingClientRect().top-top)
  }
  if(toggle){
-  const sync=()=>{toggle.textContent=models.some(m=>m.open)?'遮住样文':'显示样文'}
+  const sync=()=>{toggle.textContent=models.some(m=>m.open)?'遮住'+(cn?'模板':'样文'):'显示'+(cn?'模板':'样文')}
   for(const m of models)m.ontoggle=sync
   toggle.onclick=()=>keepPosition(()=>{
    const open=!models.some(m=>m.open)
@@ -42,8 +54,8 @@ export function initWriting(){
  }
  const list=$('.proofread'),boxes=all('.proofread input')
  const refresh=()=>list.querySelector('strong').textContent='已检查 '+boxes.filter(x=>x.checked).length+' / '+boxes.length+' 项'
- boxes.forEach((box,i)=>box.checked=!!get('proofread',[])[i])
- list.onchange=()=>{save('proofread',boxes.map(x=>x.checked));refresh()}
+ boxes.forEach((box,i)=>box.checked=!!get(storeKey,[])[i])
+ list.onchange=()=>{save(storeKey,boxes.map(x=>x.checked));refresh()}
  list.querySelector('.fresh').onclick=()=>{boxes.forEach(x=>x.checked=false);list.onchange()}
  refresh()
 }
