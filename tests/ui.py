@@ -24,7 +24,7 @@ with sync_playwright() as p:
    a.wait_for_timeout(65)
    check()
   check()
-  for subject in ['cn','en']:
+  for subject in ['cn']:
    click('.'+subject);assert '待整理' in a.inner_text('main');click('.back')
   click('.math');assert a.locator('.pending').count()==5
   click('.ready[href="#hyperbola"]');assert a.locator('section').count()==29

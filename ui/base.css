@@ -243,3 +243,47 @@ section:has(.seqPlot) table{font-variant-numeric:tabular-nums}
 .analyticFig svg{fill:var(--sub)}
 .analyticFig figcaption{min-height:3.4em;font-size:14px}
 .flips{color:var(--sub)}
+
+/* English writing */
+.writing{line-height:1.75}
+.writing h2 span{white-space:nowrap;font-size:14px;letter-spacing:.03em}
+.audience{padding-left:1.25em}
+.audience li{margin:.5em 0}
+.audience li::marker{color:var(--blue)}
+.genreTitle{margin:28px 0 12px}
+.genres>div{display:grid;grid-template-columns:6em 1fr;align-items:baseline;border-top:1px solid var(--line);padding:6px 0}
+.genres a{color:var(--blue);font-weight:600;display:flex;align-items:center;min-height:44px}
+.flow{display:flex;gap:3px 8px;flex-wrap:wrap;align-items:baseline;font-size:15px;color:var(--sub)}
+.flow i{font-style:normal;color:var(--blue)}
+.writing .clue{margin:6px 0}
+.openers{margin:20px 0}
+.opener{border-top:1px solid var(--line);display:grid;grid-template-columns:22px 1fr;gap:8px;padding:16px 0}
+.opener>b,.writing .fixed,.writing .allPairs,.proofread button{color:var(--blue)}
+.opener small,.meaning,.model small,.pairHint{font-size:14px;color:var(--sub);font-weight:400}
+.phrase,.letter,.fixed{font:19px/1.62 Georgia,"Times New Roman",serif}
+.phrase{margin:.2em 0}
+.phrase em{font:500 15px/1.6 system-ui;color:var(--blue)}
+.assignment h4{font-size:15px}
+.assignment p{margin:5px 0}
+.writing summary{min-height:48px}
+.model small{margin-left:8px}
+.letter{border:1px solid var(--line);padding:22px clamp(16px,4vw,34px);background:var(--box);border-radius:6px}
+.letter p{margin:.65em 0}
+.notice{text-align:center;font-weight:700;font-size:22px}
+.signature{text-align:right}
+.writing .pair{border-top:1px solid var(--line);margin:0}
+.pair summary{color:var(--fg);font-weight:500;padding:14px 0}
+.pair summary::marker{color:var(--blue)}
+.pair>div{padding:0 0 12px 18px}
+.pair p{font-size:15px;margin:6px 0}
+.allPairs{padding:0;margin-bottom:5px}
+.proofread .row{margin:12px 0}
+.proofread label{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding:14px 0;cursor:pointer}
+.proofread input{width:18px;height:18px;flex:none;margin:0;align-self:flex-start;margin-top:5px;accent-color:var(--blue)}
+@media(max-width:580px){
+ .genres>div{display:block;padding-bottom:14px}
+ .phrase,.letter,.fixed{font-size:18px}
+ .opener{gap:3px}
+ .writing h2 span{font-size:13px}
+ .writing .flow{gap:2px 6px}
+}

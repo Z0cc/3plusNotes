@@ -35,10 +35,10 @@ function header(id){
 const entry=(c,i)=>`<a class="entry" href="#${c.id}/${i}"><i>${ico(c.module==='双曲线'?'curve':'book')}</i><div><b>${i===null?c.title:c.sections[i].name}</b><small>${catalog.find(x=>x.id===c.subject).title}　/　${c.module}　/　${c.code}${i===null?'':' · '+pad(c.sections[i].number??i+1)}</small></div>${ico('right')}</a>`.replace('/null"','"')
 function home(){
  const c=chapters.find(x=>x.id===get('last',''))||chapters.find(x=>x.latest)||chapters.at(-1),last=get('last','')===c?.id
- return `<div class="home"><div class="intro"><div class="eyebrow">广东 3+证书高职高考</div><h1>学科知识库</h1><p>选择一门学科，按章节学习或快速查找公式。</p></div>
+ return `<div class="home"><div class="intro"><div class="eyebrow">广东 3+证书高职高考</div><h1>学科知识库</h1><p>选择一门学科，按章节学习或快速查找知识点。</p></div>
  <div class="shelf">${catalog.map((s,i)=>`<a href="#${s.id}" class="cover ${s.id}"><div class="coverHead"><div><h2>${s.title}</h2><em>${s.en}</em></div>${ico('arrow')}</div>${cover(s.id)}</a>`).join('')}</div>
  ${c?`<h3 class="blockTitle">${ico(last?'clock':'book')}${last?'继续阅读':'最新笔记'}</h3>${entry(c,null)}`:''}
- <footer>3+Notes　/　广东 3+证书学习笔记 <span>V0.5.0</span></footer></div>`
+ <footer>3+Notes　/　广东 3+证书学习笔记 <span>V0.6.0</span></footer></div>`
 }
 function modules(s,sidebar=false){
  return s.groups.map(([theme,...ms])=>`<div class="group"><h3>${theme}</h3>${ms.map(m=>{
@@ -59,6 +59,7 @@ function toc(c){return c.order.map(i=>{
 const eqs=a=>a.map(e=>`<div class="eq" tabindex="0">${e}</div>`).join('')
 function section(s,i){
  const key=current.id+'/'+i
+ if(current.id==='writing')return `<section class="writing" id="s${i}">${s.group?`<div class="eyebrow">${s.group}</div>`:''}<div class="row"><h2><span>${i<10?'DAY '+pad(i+1):pad(s.number??i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>${writingContent(s,i,mode==='quick')}</section>`
  return `<section id="s${i}">${s.group?`<div class="eyebrow">${s.group}</div>`:""}<div class="row"><h2><span>${pad(s.number??i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>
   ${s.level?`<small class="priority">${'★'.repeat(s.level)}　${current.levels?.[s.level] || (s.level===3?'必须背诵':s.level===2?'熟悉应用':s.number>=22?'拓展 · 考试范围待核实':'理解即可')}</small>`:''}
  <p>${s.cue||''}</p>
@@ -78,9 +79,9 @@ function article(c,s){
  <article><div class="mobile row"><a class="back" href="#${s.id}">${ico('back')}${s.title}目录</a><button data-act="toc">${ico('list')} 本章目录</button></div>
  <div class="eyebrow">${c.code}　/　${c.module}</div><h1>${c.title}</h1>
  ${c.id==='hyperbola'?`<small>26 节知识点 · 3 份复习资料 · 星级仅表示复习建议</small><nav class="shortcuts"><a href="#hyperbola/7">渐近线</a><a href="#hyperbola/10">离心率</a><a href="#hyperbola/28">考前速记</a><a href="#hyperbola/5">读题路线</a></nav>`:''}
- ${c.links?`<small>${c.summary} · 星级仅表示复习建议</small><nav class="shortcuts">${c.links.map(([i,label])=>`<a href="#${c.id}/${i}">${label}</a>`).join('')}</nav>`:''}
+ ${c.links?`<small>${c.summary}${c.subject==='math'?' · 星级仅表示复习建议':''}</small><nav class="shortcuts">${c.links.map(([i,label])=>`<a href="#${c.id}/${i}">${label}</a>`).join('')}</nav>`:''}
  <p>${c.intro}</p>
- <div class="tools row"><div class="switch">${['完整笔记','公式速查'].map((x,i)=>`<button aria-pressed="${mode===(i?'quick':'full')}" data-mode="${i?'quick':'full'}">${x}</button>`).join('')}</div><button data-act="mask">${ico('eye')}隐藏公式</button></div>
+ <div class="tools row"><div class="switch">${['完整笔记',c.subject==='en'?'结构速查':'公式速查'].map((x,i)=>`<button aria-pressed="${mode===(i?'quick':'full')}" data-mode="${i?'quick':'full'}">${x}</button>`).join('')}</div>${c.id==='writing'?(mode==='full'?'<button data-samples>遮住样文</button>':''):`<button data-act="mask">${ico('eye')}隐藏公式</button>`}</div>
  ${c.order.map(i=>section(c.sections[i],i)).join('')}<p class="source">${c.source}</p><a class="back" href="#${s.id}">${ico('back')}返回${s.title}目录</a></article>
  <aside class="right"><h3>本页目录</h3>${toc(c)}<button data-act="top">↑　回到顶部</button></aside></div>`
 }
@@ -106,6 +107,7 @@ function render(index,keep=false){
  document.title=(current?.title||s?.title||'学科知识库')+' · 3+Notes'
  main.innerHTML=current?article(current,s):s?subject(s):home()
  if(!current){scrollTo(0,0);return}
+ if(current.id==='writing')initWriting()
  initAnalytic();initProbability();initDrill(current);initDemo();initStudy();save('last',id)
  const pos=get('position:'+id+mode,{i:0,y:0}),target=index??(n===undefined?null:+n)
  if(index===-1){scrollTo(0,0);track=true;mark()}
@@ -118,7 +120,7 @@ addEventListener('hashchange',()=>{const [id,n]=location.hash.slice(1).split('/'
 addEventListener('scroll',mark,{passive:true})
 function modal(type){
  const search=type==='search'
- dialog.innerHTML=`<div class="row"><b>${search?'搜索知识点':type==='stars'?'我的收藏':'本章目录'}</b><button data-act="close" aria-label="关闭">${ico('close')}</button></div>${search?'<input type="search" placeholder="输入关键词，如焦距、正项…" aria-label="搜索" autofocus>':''}<div class="results"></div>`
+ dialog.innerHTML=`<div class="row"><b>${search?'搜索知识点':type==='stars'?'我的收藏':'本章目录'}</b><button data-act="close" aria-label="关闭">${ico('close')}</button></div>${search?'<input type="search" placeholder="输入关键词，如焦距、邀请信…" aria-label="搜索" autofocus>':''}<div class="results"></div>`
  const show=()=>{
  let q=$('dialog input')?.value.trim().toLowerCase()||'',items=[]
  if(type==='toc')$('.results').innerHTML=toc(current)

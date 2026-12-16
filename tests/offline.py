@@ -13,7 +13,7 @@ with sync_playwright() as p:
   if enabled:
    a.click('.math');a.click('.ready[href="#hyperbola"]');a.wait_for_selector('#plot')
   else:assert '只读版' in a.inner_text('body')
-  assert a.locator('section').count()==(29 if enabled else 180)
+  assert a.locator('section').count()==(29 if enabled else 198)
   assert a.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert len(req)==1,req
   print(b.browser_type.name,enabled,'PASS')
