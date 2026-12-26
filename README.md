@@ -1,4 +1,4 @@
-# 3+Notes · 0.10.1
+# 3+Notes · 0.10.2
 
 广东 3+证书学习笔记。语文、英语收录应用文，数学收录指数与对数、三角函数、解三角形、向量、复数、解析几何、数列、双曲线和概率统计。
 
@@ -80,5 +80,7 @@ content/powers.mjs 维护题型、公式和参考范围。ui/powers.mjs 按同�
 ## 按知识点解释符号
 
 M13 的 content/symbols/probability.mjs 按知识点标题存放符号、含义与读数表。条目字段 symbols 是「行内公式、中文解释」组成的数组。同一个字母在不同章节可能表示不同量，复用前核对当前语境。reading 可选，用二维数组显示对照表，单元格可写成「主内容、副说明」两项。ui/notation.mjs 同时用于交互版和无脚本版。
+
+带有 widget 的互动示例可设置 labLabel，作为「看题选法」和「公式速查」下可展开的标题。直接定位该节时，示例会自动展开。keys 可补充题目里常见的输入写法。
 
 改动后执行 npm run build、node tests/math.mjs、python tests/symbols.py、python tests/m13.py 和 python tests/fractions.py。浏览器检查使用 Python Playwright 的 Chromium 与 WebKit，可用 CHROME 指定 Chromium 可执行文件。

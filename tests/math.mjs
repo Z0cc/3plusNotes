@@ -78,9 +78,13 @@ assert.equal(probability.drill.length,6)
 for(let n=1;n<=12;n++){
  for(let i=0;i<=100;i++){
   const p=i/100
+  // Add one trial at a time without using combinations or powers.
+  let dist=[1]
+  for(let t=0;t<n;t++)dist=Array.from({length:t+2},(_,j)=>(dist[j]??0)*(1-p)+(dist[j-1]??0)*p)
   let total=0,mean=0,variance=0
   for(let k=0;k<=n;k++){
    const prob=binomial(n,p,k)
+   near(prob,dist[k])
    total+=prob;mean+=prob*k;variance+=prob*(k-n*p)**2
   }
   near(total,1);near(mean,n*p);near(variance,n*p*(1-p))
@@ -95,7 +99,7 @@ near(16+96+216+216+81,625)
 near((3+2-1)/6,2/3);near((1/6)/(3/6),1/3)
 near([1,3,5,7].reduce((s,x)=>s+(x-4)**2,0)/4,5)
 near((2*3+6)/4,3);near(300/500*50,30);near((.025+.035+.04)*10,1)
-console.log('M13: 1212 distributions, normal areas, counts and examples passed')
+console.log('M13: 9090 probabilities in 1212 distributions, normal areas, counts and examples passed')
 import analytic from '../content/analytic.mjs'
 assert.equal(analytic.sections.length,74)
 assert.equal(analytic.drill.length,12)

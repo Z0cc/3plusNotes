@@ -65,12 +65,14 @@ function section(s,i){
  if(current.subject!=='math')return `<section class="writing" id="s${i}">${s.group?`<div class="eyebrow">${s.group}</div>`:''}<div class="row"><h2><span>${!s.cn&&i<10?'DAY '+pad(i+1):pad(s.number??i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>${writingContent(s,i,mode==='quick')}</section>`
  const guided=mode==='guide'&&s.pick
  const guide=s.pick&&mode!=='quick'?`<dl class="pick">${s.pick.map((x,j)=>`<dt>${['看到','条件','先做'][j]}</dt><dd>${x}</dd>`).join('')}</dl>`:''
+ const separateLab=s.labLabel&&mode!=='full'
+ const panel=separateLab?`<details class="labPanel"><summary>${s.labLabel}</summary>${lab(s.widget)}</details>`:''
  const inside=`  ${s.level? `<small class="priority">${'★'.repeat(s.level)}　${current.levels?.[s.level] || (s.level===3?'必须背诵':s.level===2?'熟悉应用':s.number>=22?'拓展 · 考试范围待核实':'理解即可')}</small>`:''}
  <p>${s.cue||''}</p>
  ${s.formulas?.length?`<div class="formula"><div>${eqs(s.formulas)}</div><button data-reveal>点击查看公式</button></div>`:''}
- ${guided?'':symbolNotes(s)}
+ ${guided?'':symbolNotes(s)}${mode==='quick'?panel:''}
  <p>${s.note||''}</p>
- ${mode!=='quick'?`${s.powerPlot?powerPlot(s.powerPlot):''}${s.figure?analyticView(s.figure):''}${s.widget?lab(s.widget):''}${s.chart?diagram(s.chart):''}<p>${s.explain||''}</p>
+ ${mode!=='quick'?`${s.powerPlot?powerPlot(s.powerPlot):''}${s.figure?analyticView(s.figure):''}${s.widget&&!separateLab?lab(s.widget):''}${s.chart?diagram(s.chart):''}<p>${s.explain||''}</p>
  ${s.example?`<div class="example"><h4>例题 <span>解题步骤</span></h4><b>${s.example}</b><ol>${s.steps.map(x=>'<li>'+x+'</li>').join('')}</ol></div>`:''}
  ${s.extra?`<p>${s.extra}</p>`:''}
  ${s.derivation?`<details><summary>${s.proofTitle}</summary>${s.proofIntro.map(x=>'<p>'+x+'</p>').join('')}${eqs(s.derivation.slice(0,1))}<p>${s.proofStep}</p>${eqs(s.derivation.slice(1))}</details>`:''}`:''}
@@ -79,7 +81,7 @@ function section(s,i){
  ${s.warn&&mode!=='quick'?`<p class="warn"><b>易错点</b>　${s.warn}</p>` :''}
  ${s.refs?`<div class="related">${s.refs.map(([id,j,label])=>`<a href="#${id}/${j}">↗ ${label}</a>`).join('')}</div>`:''}`
  return `<section id="s${i}">${s.group?`<div class="eyebrow">${s.group}</div>`:""}<div class="row"><h2><span>${pad(s.number??i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>
-${readingTable(s)}${guide}${guided?symbolNotes(s):''}${guided?`<details class="pickMore"><summary>查看${s.formulas?.length?'公式':'说明'}${s.example?'与例题':''}${(s.powerPlot||s.figure||s.widget||s.chart)?' · 含图解':''}</summary>${inside}</details>`:inside}</section>`
+${readingTable(s)}${guide}${guided?panel+symbolNotes(s):''}${guided?`<details class="pickMore"><summary>查看${s.formulas?.length?'公式':'说明'}${s.example?'与例题':''}${(s.powerPlot||s.figure||(s.widget&&!separateLab)||s.chart)?' · 含图解':''}</summary>${inside}</details>`:inside}</section>`
 }
 function article(c,s){
  return `<div class="reader"><aside class="left"><a class="back" href="#${s.id}">${ico('back')}${s.title}目录</a>${modules(s,true)}</aside>
@@ -102,7 +104,10 @@ function mark(){
  save('position:'+current.id+mode,{i:active,y:scrollY,edition:2})
 }
 function jump(i){
- track=true;$('#s'+i)?.scrollIntoView();mark()
+ const section=$('#s'+i)
+ const panel=section?.querySelector('.labPanel')
+ if(panel)panel.open=true
+ track=true;section?.scrollIntoView();mark()
 }
 function render(index,keep=false){
  track=false;dialog.close()
@@ -127,15 +132,24 @@ function render(index,keep=false){
 history.scrollRestoration='manual'
 addEventListener('hashchange',()=>{const [id,n]=location.hash.slice(1).split('/');if(current?.id===id&&n!==undefined&&current.sections[+n])jump(+n);else render()})
 addEventListener('scroll',mark,{passive:true})
+// A phone keyboard may type full-width punctuation, superscripts or spaces.
+function searchKey(value){
+ return value.normalize('NFKC').toLowerCase().replace(/\s+/gu,'').replace(/\^(?=\d)/g,'').replaceAll('−','-')
+}
+const searchIndex=new WeakMap()
+function matches(c,s,q){
+ if(!searchIndex.has(s))searchIndex.set(s,searchKey(c.title+c.code+s.searchText))
+ return searchIndex.get(s).includes(q)
+}
 function modal(type){
  const search=type==='search'
  dialog.innerHTML=`<div class="row"><b>${search?'搜索知识点':type==='stars'?'我的收藏':'本章目录'}</b><button data-act="close" aria-label="关闭">${ico('close')}</button></div>${search?'<input type="search" placeholder="输入关键词，如焦距、邀请信…" aria-label="搜索" autofocus>':''}<div class="results"></div>`
  const show=()=>{
- let q=$('dialog input')?.value.trim().toLowerCase()||'',items=[]
+ let q=searchKey($('dialog input')?.value||''),items=[]
  if(type==='toc')$('.results').innerHTML=toc(current)
  else{
  for(const c of chapters)c.order.forEach(i=>{const s=c.sections[i]
- if(type==='stars'?stars.includes(c.id+'/'+i):(c.title+c.code+s.searchText).toLowerCase().includes(q))items.push(entry(c,i))
+ if(type==='stars'?stars.includes(c.id+'/'+i):matches(c,s,q))items.push(entry(c,i))
  })
  $('.results').innerHTML=items.join('')||`<p>${search?'没有匹配的知识点，试试「焦距」。':'还没有收藏。点击知识点右侧的书签即可保存。'}</p>`
  }}

@@ -27,9 +27,9 @@ with sync_playwright() as p:
    r.first.press('Home')
    assert r.last.input_value()=='1'
    r.nth(1).press('End')
-   assert '≈ 1' in a.inner_text('#s3 .result')
+   assert 'P(X = 1) = 1' in a.inner_text('#s3 .result')
    r.nth(1).press('Home')
-   assert '≈ 0' in a.inner_text('#s3 .result')
+   assert 'P(X = 1) = 0' in a.inner_text('#s3 .result')
    a.click('#s3 .prob button')
    assert '0.384' in a.inner_text('#s3 .result')
    a.locator('#s6 input').press('End')
