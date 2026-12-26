@@ -1,3 +1,4 @@
+import {readingTable,symbolNotes} from './ui/notation.mjs'
 import {powerPlot} from './ui/powers.mjs'
 import {writingContent,initWriting} from './ui/writing.mjs'
 import {fallback} from './ui/fallback.mjs'
@@ -50,10 +51,10 @@ for(const file of fs.readdirSync('content').filter(x=>x.endsWith('.mjs')).sort()
  }
  for(const item of ch.sections){
   item.searchText=JSON.stringify({...item,formulas:null,derivation:null})
-  for(const k of ['cue','note','explain','steps','warn','extra','example','table','proofIntro','proofStep'])if(item[k])item[k]=inline(item[k])
+  for(const k of ['symbols','reading','readIntro','cue','note','explain','steps','warn','extra','example','table','proofIntro','proofStep'])if(item[k])item[k]=inline(item[k])
  }
  ch.order??=ch.sections.map((_,i)=>i)
- if(ch.cards)ch.cards=ch.cards.map(([tex,label])=>[render(tex),label])
+ if(ch.cards)ch.cards=ch.cards.map(([tex,label])=>[render(tex),inline(label)])
  chapters.push(ch)
 }
 const dir='node_modules/katex/dist/'
@@ -62,6 +63,8 @@ if(css.includes('url(fonts/'))throw Error('字体未内嵌')
 let html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fafaf9"><title>3+Notes</title><style>${css}\n${read('ui/base.css')}</style></head><body><header></header><main><noscript>${fallback(chapters)}</noscript></main><dialog></dialog><script>
 const version=${JSON.stringify(version)}
 const {catalog,chapters,fracParts,ratios}=${JSON.stringify({catalog,chapters,fracParts,ratios}).replaceAll('<','\\u003c')}
+${readingTable.toString()}
+${symbolNotes.toString()}
 ${powerPlot.toString()}
 ${writingContent.toString()}
 ${initWriting.toString()}

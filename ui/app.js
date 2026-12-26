@@ -68,6 +68,7 @@ function section(s,i){
  const inside=`  ${s.level? `<small class="priority">${'★'.repeat(s.level)}　${current.levels?.[s.level] || (s.level===3?'必须背诵':s.level===2?'熟悉应用':s.number>=22?'拓展 · 考试范围待核实':'理解即可')}</small>`:''}
  <p>${s.cue||''}</p>
  ${s.formulas?.length?`<div class="formula"><div>${eqs(s.formulas)}</div><button data-reveal>点击查看公式</button></div>`:''}
+ ${guided?'':symbolNotes(s)}
  <p>${s.note||''}</p>
  ${mode!=='quick'?`${s.powerPlot?powerPlot(s.powerPlot):''}${s.figure?analyticView(s.figure):''}${s.widget?lab(s.widget):''}${s.chart?diagram(s.chart):''}<p>${s.explain||''}</p>
  ${s.example?`<div class="example"><h4>例题 <span>解题步骤</span></h4><b>${s.example}</b><ol>${s.steps.map(x=>'<li>'+x+'</li>').join('')}</ol></div>`:''}
@@ -78,7 +79,7 @@ function section(s,i){
  ${s.warn&&mode!=='quick'?`<p class="warn"><b>易错点</b>　${s.warn}</p>` :''}
  ${s.refs?`<div class="related">${s.refs.map(([id,j,label])=>`<a href="#${id}/${j}">↗ ${label}</a>`).join('')}</div>`:''}`
  return `<section id="s${i}">${s.group?`<div class="eyebrow">${s.group}</div>`:""}<div class="row"><h2><span>${pad(s.number??i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>
-${guide}${guided?`<details class="pickMore"><summary>查看${s.formulas?.length?'公式':'说明'}${s.example?'与例题':''}${(s.powerPlot||s.figure||s.widget||s.chart)?' · 含图解':''}</summary>${inside}</details>`:inside}</section>`
+${readingTable(s)}${guide}${guided?symbolNotes(s):''}${guided?`<details class="pickMore"><summary>查看${s.formulas?.length?'公式':'说明'}${s.example?'与例题':''}${(s.powerPlot||s.figure||s.widget||s.chart)?' · 含图解':''}</summary>${inside}</details>`:inside}</section>`
 }
 function article(c,s){
  return `<div class="reader"><aside class="left"><a class="back" href="#${s.id}">${ico('back')}${s.title}目录</a>${modules(s,true)}</aside>
@@ -168,7 +169,7 @@ document.addEventListener('click',e=>{
   render(scrollY<150?-1:active,true)
  }
  if(star){stars=stars.includes(star)?stars.filter(x=>x!==star):stars.concat(star);save('stars',stars);b.setAttribute('aria-pressed',stars.includes(star))}
- if(act==='mask'){mask=!mask;if(mask)all('.task button[aria-expanded=true]').forEach(el=>el.click());all('.formula').forEach(f=>f.classList.toggle('masked',mask));const label=mask?'显示公式':'隐藏公式';b.setAttribute('aria-label',label);b.innerHTML=ico('eye')+'<span>'+label+'</span>'}
+ if(act==='mask'){mask=!mask;if(mask){all('.task button[aria-expanded=true]').forEach(el=>el.click());all('.symbolNotes[open]').forEach(el=>el.open=false)}all('.formula').forEach(f=>f.classList.toggle('masked',mask));const label=mask?'显示公式':'隐藏公式';b.setAttribute('aria-label',label);b.innerHTML=ico('eye')+'<span>'+label+'</span>'}
  if(b.hasAttribute('data-reveal'))b.parentNode.classList.remove('masked')
 })
 render()
