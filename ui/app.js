@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const paths={
+ ledger:'M4 3h16v18H4zM8 3v18M11 8h6m-6 4h5',
  search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
  star:'M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17 6 21Z',
  arrow:'M4 12h16m-7-7 7 7-7 7',right:'M9 6l6 6-6 6',back:'M15 6l-6 6 6 6',
@@ -29,6 +30,7 @@ function header(id){
  $('header').innerHTML=`<nav><a href="#home" class="logo" aria-label="3+Notes 首页"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M1 5q8 -1 14 4v20Q8 24 1 25ZM17 9q5-5 14-4v20q-8-1-14 4Z"/><path stroke="var(--bg)" stroke-width="2" d="M24 10v10m-5-5h10"/></svg>3+Notes</a>
  <div class="crumb">${id?`<a href="#home">学科首页</a>${ico('right')}<a href="#${id.id}">${id.title}</a>${current?ico('right')+current.module:''}`:''}</div>
  <button class="search" data-act="search" aria-label="搜索知识点">${ico('search')}<span>搜索知识点</span><kbd>⌘ K</kbd></button>
+ <a class="ledger" href="#mistakes" aria-label="错题表">${ico('ledger')}<span>错题表</span></a>
  <button data-act="stars" aria-label="我的收藏">${ico('star')}<span>我的收藏</span></button><button id="theme" data-act="theme"></button></nav>`
  theme()
 }
@@ -38,7 +40,8 @@ function home(){
  return `<div class="home"><div class="intro"><div class="eyebrow">广东 3+证书高职高考</div><h1>学科知识库</h1><p>选择一门学科，按章节学习或快速查找知识点。</p></div>
  <div class="shelf">${catalog.map((s,i)=>`<a href="#${s.id}" class="cover ${s.id}"><div class="coverHead"><div><h2>${s.title}</h2><em>${s.en}</em></div>${ico('arrow')}</div>${cover(s.id)}</a>`).join('')}</div>
  ${c?`<h3 class="blockTitle">${ico(last?'clock':'book')}${last?'继续阅读':'最新笔记'}</h3>${entry(c,null)}`:''}
- <footer>3+Notes　/　广东 3+证书学习笔记 <span>V0.6.0</span></footer></div>`
+ <a class="logLink" href="#mistakes">${ico('ledger')}错题表 <small>仅存本机</small>${ico('right')}</a>
+ <footer>3+Notes　/　广东 3+证书学习笔记 <span>V${version}</span></footer></div>`
 }
 function modules(s,sidebar=false){
  return s.groups.map(([theme,...ms])=>`<div class="group"><h3>${theme}</h3>${ms.map(m=>{
@@ -60,19 +63,22 @@ const eqs=a=>a.map(e=>`<div class="eq" tabindex="0">${e}</div>`).join('')
 function section(s,i){
  const key=current.id+'/'+i
  if(current.subject!=='math')return `<section class="writing" id="s${i}">${s.group?`<div class="eyebrow">${s.group}</div>`:''}<div class="row"><h2><span>${!s.cn&&i<10?'DAY '+pad(i+1):pad(s.number??i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>${writingContent(s,i,mode==='quick')}</section>`
- return `<section id="s${i}">${s.group?`<div class="eyebrow">${s.group}</div>`:""}<div class="row"><h2><span>${pad(s.number??i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>
-  ${s.level?`<small class="priority">${'★'.repeat(s.level)}　${current.levels?.[s.level] || (s.level===3?'必须背诵':s.level===2?'熟悉应用':s.number>=22?'拓展 · 考试范围待核实':'理解即可')}</small>`:''}
+ const guided=mode==='guide'&&s.pick
+ const guide=s.pick&&mode!=='quick'?`<dl class="pick">${s.pick.map((x,j)=>`<dt>${['看到','条件','先做'][j]}</dt><dd>${x}</dd>`).join('')}</dl>`:''
+ const inside=`  ${s.level? `<small class="priority">${'★'.repeat(s.level)}　${current.levels?.[s.level] || (s.level===3?'必须背诵':s.level===2?'熟悉应用':s.number>=22?'拓展 · 考试范围待核实':'理解即可')}</small>`:''}
  <p>${s.cue||''}</p>
  ${s.formulas?.length?`<div class="formula"><div>${eqs(s.formulas)}</div><button data-reveal>点击查看公式</button></div>`:''}
  <p>${s.note||''}</p>
- ${mode==='full'?`${s.powerPlot?powerPlot(s.powerPlot):''}${s.figure?analyticView(s.figure):''}${s.widget?lab(s.widget):''}${s.chart?diagram(s.chart):''}<p>${s.explain||''}</p>
+ ${mode!=='quick'?`${s.powerPlot?powerPlot(s.powerPlot):''}${s.figure?analyticView(s.figure):''}${s.widget?lab(s.widget):''}${s.chart?diagram(s.chart):''}<p>${s.explain||''}</p>
  ${s.example?`<div class="example"><h4>例题 <span>解题步骤</span></h4><b>${s.example}</b><ol>${s.steps.map(x=>'<li>'+x+'</li>').join('')}</ol></div>`:''}
  ${s.extra?`<p>${s.extra}</p>`:''}
  ${s.derivation?`<details><summary>${s.proofTitle}</summary>${s.proofIntro.map(x=>'<p>'+x+'</p>').join('')}${eqs(s.derivation.slice(0,1))}<p>${s.proofStep}</p>${eqs(s.derivation.slice(1))}</details>`:''}`:''}
- ${s.table&&(mode==='full'||s.quickTable)?`<table>${s.table.map((r,j)=>'<tr>'+r.map(x=>j?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')}</table>`:''}
- ${s.plot&&mode==='full'?sequencePlot():''}${s.drill?drillView(current):''}
- ${s.warn&&mode==='full'?`<p class="warn"><b>易错点</b>　${s.warn}</p>` :''}
- ${s.refs?`<div class="related">${s.refs.map(([id,j,label])=>`<a href="#${id}/${j}">↗ ${label}</a>`).join('')}</div>`:''}</section>`
+ ${s.table&&(mode!=='quick'||s.quickTable)?`<table>${s.table.map((r,j)=>'<tr>'+r.map(x=>j?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')}</table>`:''}
+ ${s.plot&&mode!=='quick'?sequencePlot():''}${s.drill?drillView(current):''}
+ ${s.warn&&mode!=='quick'?`<p class="warn"><b>易错点</b>　${s.warn}</p>` :''}
+ ${s.refs?`<div class="related">${s.refs.map(([id,j,label])=>`<a href="#${id}/${j}">↗ ${label}</a>`).join('')}</div>`:''}`
+ return `<section id="s${i}">${s.group?`<div class="eyebrow">${s.group}</div>`:""}<div class="row"><h2><span>${pad(s.number??i+1)}</span>${s.name}</h2><button data-star="${key}" aria-label="收藏${s.name}" aria-pressed="${stars.includes(key)}">${ico('star')}</button></div>
+${guide}${guided?`<details class="pickMore"><summary>查看${s.formulas?.length?'公式':'说明'}${s.example?'与例题':''}${(s.powerPlot||s.figure||s.widget||s.chart)?' · 含图解':''}</summary>${inside}</details>`:inside}</section>`
 }
 function article(c,s){
  return `<div class="reader"><aside class="left"><a class="back" href="#${s.id}">${ico('back')}${s.title}目录</a>${modules(s,true)}</aside>
@@ -81,7 +87,7 @@ function article(c,s){
  ${c.id==='hyperbola'?`<small>26 节知识点 · 3 份复习资料 · 星级仅表示复习建议</small><nav class="shortcuts"><a href="#hyperbola/7">渐近线</a><a href="#hyperbola/10">离心率</a><a href="#hyperbola/28">考前速记</a><a href="#hyperbola/5">读题路线</a></nav>`:''}
  ${c.links?`<small>${c.summary}${c.subject==='math'?' · 星级仅表示复习建议':''}</small><nav class="shortcuts">${c.links.map(([i,label])=>`<a href="#${c.id}/${i}">${label}</a>`).join('')}</nav>`:''}
  <p>${c.intro}</p>
- <div class="tools row"><div class="switch">${['完整笔记',c.subject!=='math'?'结构速查':'公式速查'].map((x,i)=>`<button aria-pressed="${mode===(i?'quick':'full')}" data-mode="${i?'quick':'full'}">${x}</button>`).join('')}</div>${c.subject!=='math'?(mode==='full'?'<button data-samples>遮住样文</button>':''):`<button data-act="mask">${ico('eye')}隐藏公式</button>`}</div>
+ <div class="tools row ${c.subject==='math'?'mathModes':''}"><div class="switch">${(c.subject==='math'?[['guide','看题选法'],['full','完整笔记'],['quick','公式速查']]:[['full','完整笔记'],['quick','结构速查']]).map(([k,x])=>`<button aria-pressed="${mode===k}" data-mode="${k}">${x}</button>`).join('')}</div>${c.subject!=='math'?(mode==='full'?'<button data-samples>遮住样文</button>':''):mode==='guide'?'':`<button data-act="mask" aria-label="隐藏公式">${ico('eye')}<span>隐藏公式</span></button>`}</div>
  ${c.order.map(i=>section(c.sections[i],i)).join('')}<p class="source">${c.source}</p><a class="back" href="#${s.id}">${ico('back')}返回${s.title}目录</a></article>
  <aside class="right"><h3>本页目录</h3>${toc(c)}<button data-act="top">↑　回到顶部</button></aside></div>`
 }
@@ -102,8 +108,9 @@ function render(index,keep=false){
  const [id,n]=location.hash.slice(1).split('/'),old=current
  current=chapters.find(x=>x.id===id)
  const s=catalog.find(x=>x.id===(current?.subject||id))
- if(!keep&&current!==old)mode='full'
+ if(!keep&&current!==old)mode=current?.subject==='math'?get('mathMode:'+id,'guide'):'full'
  mask=false;header(s)
+ if(id==='mistakes'){openLedger();return}
  document.title=(current?.title||s?.title||'学科知识库')+' · 3+Notes'
  main.innerHTML=current?article(current,s):s?subject(s):home()
  if(!current){scrollTo(0,0);return}
@@ -112,6 +119,7 @@ function render(index,keep=false){
  const pos=get('position:'+id+mode,{i:0,y:0}),target=index??(n===undefined?null:+n)
  if(index===-1){scrollTo(0,0);track=true;mark()}
  else if(target!==null&&current.sections[target])jump(target)
+ else if(mode==='guide'&&pos.y>180&&current.sections[pos.i])jump(pos.i)
  else if(!pos.edition&&pos.y>180&&current.sections[pos.i])jump(pos.i)
  else{scrollTo(0,pos.y);track=true;mark()}
 }
@@ -140,7 +148,7 @@ document.addEventListener('keydown',e=>{
 })
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')
- if(a){dialog.close();if(a.hash===location.hash){e.preventDefault();if(a.hash.includes('/'))jump(+a.hash.split('/')[1]);else scrollTo(0,0)}return}
+ if(a){dialog.close();if(a.hash===location.hash){e.preventDefault();if(current&&a.hash.includes('/'))jump(+a.hash.split('/')[1]);else scrollTo(0,0)}return}
  const b=e.target.closest('button')
  if(!b)return
  if(b.dataset.base){
@@ -154,9 +162,13 @@ document.addEventListener('click',e=>{
  if(act==='close')dialog.close()
  if(['toc','search','stars'].includes(act))modal(act)
  if(act==='top')scrollTo(0,0)
- if(m&&m!==mode){mode=m;render(scrollY<150?-1:active,true)}
+ if(m&&m!==mode){
+  mode=m
+  if(current.subject==='math')save('mathMode:'+current.id,m)
+  render(scrollY<150?-1:active,true)
+ }
  if(star){stars=stars.includes(star)?stars.filter(x=>x!==star):stars.concat(star);save('stars',stars);b.setAttribute('aria-pressed',stars.includes(star))}
- if(act==='mask'){mask=!mask;if(mask)all('.task button[aria-expanded=true]').forEach(el=>el.click());all('.formula').forEach(f=>f.classList.toggle('masked',mask));b.innerHTML=ico('eye')+(mask?'显示公式':'隐藏公式')}
+ if(act==='mask'){mask=!mask;if(mask)all('.task button[aria-expanded=true]').forEach(el=>el.click());all('.formula').forEach(f=>f.classList.toggle('masked',mask));const label=mask?'显示公式':'隐藏公式';b.setAttribute('aria-label',label);b.innerHTML=ico('eye')+'<span>'+label+'</span>'}
  if(b.hasAttribute('data-reveal'))b.parentNode.classList.remove('masked')
 })
 render()

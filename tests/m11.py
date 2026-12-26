@@ -11,7 +11,7 @@ with sync_playwright() as p:
    a.on('pageerror',lambda err:errors.append(err))
    a.goto(url+'#math')
    a.click('.ready[href="#analytic/24"]')
-   a.wait_for_selector('#s24')
+   a.click('[data-mode=full]');a.wait_for_selector('#s24')
    a.evaluate('document.fonts.ready')
    assert a.locator('section').count()==74 and a.locator('.example').count()==71
    assert not a.locator('.katex-error').count()
@@ -50,7 +50,7 @@ with sync_playwright() as p:
    a.wait_for_url('**#analytic/27')
    a.click('[data-mode=full]')
    a.click('#s43 a[href="#hyperbola/7"]')
-   a.wait_for_selector('[data-study=slope]')
+   a.wait_for_selector('article[data-chapter=hyperbola]');a.click('[data-mode=full]');a.wait_for_selector('[data-study=slope]')
    check()
    print(e.name,w,'PASS',flush=True)
    a.close()

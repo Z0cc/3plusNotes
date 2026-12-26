@@ -11,7 +11,7 @@ with sync_playwright() as p:
   a.on('request',lambda r:req.append(r.url))
   a.goto(url)
   if enabled:
-   a.click('.math');a.click('.ready[href="#hyperbola"]');a.wait_for_selector('#plot')
+   a.click('.math');a.click('.ready[href="#hyperbola"]');a.click('[data-mode=full]');a.wait_for_selector('#plot')
   else:assert '只读版' in a.inner_text('body')
   assert a.locator('section').count()==(29 if enabled else 263)
   assert a.evaluate('document.documentElement.scrollWidth<=innerWidth')

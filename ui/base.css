@@ -318,3 +318,61 @@ section:has(.seqPlot) table{font-variant-numeric:tabular-nums}
 .powerFig svg svg{width:278px;height:278px;overflow:hidden}
 .powerFig figcaption{color:var(--sub)}
 [data-chapter="powers"] td{width:50%}
+
+/* Question-first reading */
+.pick{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:9px 5px;align-items:baseline;margin:10px 0 5px;line-height:1.7}
+.pick dt{font-size:.86em;color:var(--sub)}
+.pick dd{margin:0}
+.pick dt:last-of-type{color:var(--blue);font-weight:650}
+.pick dd:last-child{font-weight:550}
+.pickMore{margin:4px 0 0}
+.pickMore>summary{font-size:14px;line-height:28px;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.pickMore>summary::-webkit-details-marker{display:none}
+.pickMore>summary:before{content:'＋';font-size:18px}
+.pickMore[open]>summary:before{content:'−'}
+.pickMore[open]>summary{margin-bottom:10px;border-bottom:1px solid var(--line)}
+section:has(.pickMore){padding-block:22px 16px}
+.mathModes .switch button{white-space:nowrap}
+.ledger,.logLink{display:flex;align-items:center;gap:7px;min-height:44px}
+.ledger{font-size:14px;color:var(--sub);justify-content:center;white-space:nowrap;min-width:44px}
+.logLink{margin:20px 0;color:var(--blue);font-weight:600}
+.logLink small{margin-left:auto;font-weight:400}
+.journal h1{margin:12px 0}
+.primary{background:var(--blue);color:var(--bg);font-weight:600;padding:0 14px}
+.journalTools{margin-top:30px}
+.journal select,.editBook select,.editBook textarea{appearance:auto;min-height:44px;background:var(--box);color:var(--fg);font:inherit;font-size:16px;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.bookHead,.bookRow{display:grid;grid-template-columns:3.4em minmax(0,1fr) 4.4em;text-align:left;width:100%;gap:8px;align-items:baseline;padding:15px 4px;border-bottom:1px solid var(--line);border-radius:0;font-size:15px;color:var(--fg)}
+.bookHead{color:var(--sub);font-size:14px}
+.bookRow span:last-child,.bookHead span:last-child{text-align:right}
+.bookRow span:last-child{color:var(--blue)}
+.bookRow strong,.bookRow small{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.bookRow small{margin-top:6px;font-size:14px}
+.emptyBook{display:grid;justify-items:center;gap:9px;padding:55px 0;text-align:center}
+.emptyBook svg{width:30px;height:30px;color:var(--sub)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.editBook label{display:grid;gap:6px;font-size:14px;margin-bottom:12px}
+.editBook textarea{width:100%;resize:vertical}
+.editBook .remove,[role=alert]{color:var(--red)}
+@media(max-width:1100px){.ledger span{display:none}.crumb{overflow:hidden;white-space:nowrap}}
+@media(max-width:680px){
+ .mathModes .switch button{padding:0 9px}
+ .mathModes [data-act=mask] span{display:none}
+ .mathModes button[data-act=mask] svg{display:block}
+ .pick{font-size:16px;grid-template-columns:2.6em 1fr}
+ .journal h1{font-size:30px}
+}
+@media(max-width:370px){.mathModes .switch button{font-size:13px;padding:0 6px}header nav button,.ledger{padding:0;min-width:40px}}
+.layoutTip{color:var(--sub);font-size:15px}
+.paperWrap{position:relative}
+.showPlace{position:absolute;right:0;top:-48px;color:var(--blue)}
+.model:has(.showPlace) summary{padding-right:90px}
+.paper{line-break:strict;overflow-wrap:break-word}
+.paper .notice{font-family:inherit;letter-spacing:.03em;text-wrap:balance}
+.paper .signature{padding-right:0}
+.paper :not(.signature)+.signature{margin-top:.7em}
+.ruled{padding-left:64px}
+.ruled [data-place]{position:relative;background:repeating-linear-gradient(to bottom,transparent 0 calc(1.95em - 1px),var(--line) calc(1.95em - 1px) 1.95em)}
+.ruled [data-place]::before{content:attr(data-place);position:absolute;top:0;left:-53px;width:44px;text-indent:0;text-align:right;color:var(--green);font:500 12px/33px system-ui;letter-spacing:0}
+.paper .indent{text-indent:2em}
+.paper .flush{text-indent:0}
+.paper .slot{color:var(--blue)}

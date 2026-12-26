@@ -10,7 +10,7 @@ with sync_playwright() as p:
   a.set_default_timeout(6000)
   a.goto(Path('docs/index.html').resolve().as_uri()+'#math')
   a.click('.ready[href="#trig/28"]')
-  a.wait_for_selector('#s28 table')
+  a.click('[data-mode=full]');a.wait_for_selector('#s28 table')
   a.evaluate('document.fonts.ready')
   assert a.locator('section').count()==30
   assert a.locator('#s28 table a').count()==20

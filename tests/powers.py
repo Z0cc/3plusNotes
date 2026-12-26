@@ -10,7 +10,7 @@ with sync_playwright() as p:
   a.set_default_timeout(5000)
   a.goto(Path('docs/index.html').resolve().as_uri()+'#math')
   a.click('.ready[href="#powers/13"]')
-  a.wait_for_selector('.powerFig')
+  a.click('[data-mode=full]');a.wait_for_selector('.powerFig')
   a.evaluate('document.fonts.ready')
   assert a.locator('.example').count()==22 and a.locator('#s22 td a').count()==22
   assert a.locator('#s10 .mfrac').count()>2
@@ -23,10 +23,11 @@ with sync_playwright() as p:
     assert str(v)==fig.locator('[aria-pressed=true]').get_attribute('data-base')
     if w==402 and i==17 and v==2:fig.screenshot(path='/tmp/plot.png')
     for curve in fig.locator('polyline').all():
+     is_log=curve.get_attribute('data-curve')=='log'
      for pt in curve.get_attribute('points').split():
       x,y=map(float,pt.split(','))
       x,y=(x-140)/36,(180-y)/36
-      if curve.get_attribute('data-curve')=='log':x,y=y,x
+      if is_log:x,y=y,x
       assert abs(v**x-y)<0.000015
   a.click('[data-mode=quick]')
   assert a.locator('.powerFig').count()==0

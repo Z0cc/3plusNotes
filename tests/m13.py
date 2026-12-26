@@ -11,7 +11,7 @@ with sync_playwright() as p:
    a.on('pageerror',lambda err:errors.append(err))
    a.goto(url+'#math')
    a.click('.ready[href="#probability"]')
-   a.wait_for_selector('.prob')
+   a.click('[data-mode=full]');a.wait_for_selector('.prob')
    a.evaluate('document.fonts.ready')
    assert a.locator('section').count()==40 and a.locator('.example').count()==38
    assert not a.locator('.katex-error').count()

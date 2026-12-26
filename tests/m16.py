@@ -9,7 +9,7 @@ with sync_playwright() as p:
   errors=[]
   a.on('pageerror',lambda err:errors.append(err))
   a.goto(os.getenv('TEST_URL',Path('docs/index.html').resolve().as_uri())+'#hyperbola/7')
-  a.wait_for_selector('[data-study=slope]')
+  a.click('[data-mode=full]');a.wait_for_selector('[data-study=slope]')
   a.evaluate('document.fonts.ready')
   assert a.locator('section').count()==29
   assert a.locator('#s0 h2').inner_text().startswith('16')

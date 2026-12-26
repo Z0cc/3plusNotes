@@ -8,6 +8,7 @@ with sync_playwright() as p:
    for enabled in (True,False):
     a=b.new_page(viewport=dict(width=w,height=874),java_script_enabled=enabled,has_touch=w<500,is_mobile=w<500)
     a.goto(Path('docs/index.html').resolve().as_uri()+'#hyperbola')
+    if enabled:a.click('[data-mode=full]')
     a.evaluate('document.fonts.ready')
     assert a.locator('.inline-math .mfrac').count()>=(21 if enabled else 13),a.locator('.inline-math .mfrac').count()
     assert a.evaluate("""()=>[...document.querySelectorAll('.inline-math')].every(e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1)&&document.documentElement.scrollWidth<=innerWidth""")

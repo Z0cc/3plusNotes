@@ -4,6 +4,23 @@ import {fallback} from './ui/fallback.mjs'
 import fs from 'node:fs'
 import katex from 'katex'
 const read=p=>fs.readFileSync(p,'utf8')
+const version=JSON.parse(read('package.json')).version
+// Match by title, so an inserted lesson cannot silently shift the prompts.
+function applyGuides(ch){
+ if(ch.subject!=='math')return
+ const path='content/guides/'+ch.id+'.txt'
+ if(!fs.existsSync(path))return
+ const rows=read(path).trim().split('\n')
+ const analytic=chapters.find(c=>c.id==='analytic')
+ for(const row of rows){
+  const [title,...cells]=row.split('｜')
+  const lesson=ch.sections.find(s=>s.name===title)
+  const guide=cells[0].startsWith('@')?analytic?.sections[Number(cells[0].slice(1))]?.pick:cells
+  if(!lesson||lesson.pick||guide?.length!==3||!guide.every(Boolean))throw Error('检查题型提示 '+row)
+  lesson.pick=guide
+ }
+ for(const lesson of ch.sections)if(lesson.formulas?.length&&!lesson.pick)throw Error('遗漏题型提示 '+lesson.name)
+}
 const catalog=JSON.parse(read('content/catalog.json')),chapters=[]
 const render=(tex,displayMode=true)=>katex.renderToString(tex,{displayMode,throwOnError:true,strict:(code)=>code==='unicodeTextInMathMode'?'ignore':'error',trust:false})
 function inline(text){
@@ -23,9 +40,10 @@ for(let i=2;i<=5;i++){
  ratios[i]={}
  for(let j=2;j<=5;j++)ratios[i][j]=inline('$\\dfrac{'+i+'}{'+j+'}$')
 }
-for(const file of fs.readdirSync('content').filter(x=>x.endsWith('.mjs'))){
+for(const file of fs.readdirSync('content').filter(x=>x.endsWith('.mjs')).sort()){
  const ch=(await import('./content/'+file)).default
  if(!catalog.find(s=>s.id===ch.subject)?.groups.some(g=>g.slice(1).includes(ch.module))||chapters.some(c=>c.id===ch.id))throw Error('检查目录或章节 ID')
+ applyGuides(ch)
  for(const item of ch.sections)for(const key of ['formulas','derivation'])if(item[key]){
  item.keys=(item.keys||'')+' '+item[key].join(' ')
  item[key]=item[key].map(tex=>render(tex))
@@ -42,11 +60,12 @@ const dir='node_modules/katex/dist/'
 let css=read(dir+'katex.min.css').replace(/src:url\((fonts\/[^)]+\.woff2)\)[^;}]+/g,(_,p)=>'src:url(data:font/woff2;base64,'+fs.readFileSync(dir+p).toString('base64')+') format("woff2")')
 if(css.includes('url(fonts/'))throw Error('字体未内嵌')
 let html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fafaf9"><title>3+Notes</title><style>${css}\n${read('ui/base.css')}</style></head><body><header></header><main><noscript>${fallback(chapters)}</noscript></main><dialog></dialog><script>
+const version=${JSON.stringify(version)}
 const {catalog,chapters,fracParts,ratios}=${JSON.stringify({catalog,chapters,fracParts,ratios}).replaceAll('<','\\u003c')}
 ${powerPlot.toString()}
 ${writingContent.toString()}
 ${initWriting.toString()}
-${['art','geometry','review','analytic','probability','app'].map(x=>read('ui/'+x+'.js')).join('\n')}
+${['art','geometry','review','analytic','probability','mistakes','app'].map(x=>read('ui/'+x+'.js')).join('\n')}
 </script><!-- KaTeX license
 ${read('node_modules/katex/LICENSE')} --></body></html>`
 fs.mkdirSync('docs',{recursive:true})

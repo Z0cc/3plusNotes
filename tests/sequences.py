@@ -11,7 +11,7 @@ with sync_playwright() as pw:
    a.on('pageerror',lambda err:errors.append(err))
    a.goto(url+'#math')
    a.click('.ready[href="#sequences"]')
-   a.wait_for_selector('.drill')
+   a.click('[data-mode=full]');a.wait_for_selector('.drill')
    a.evaluate('document.fonts.ready')
    assert a.locator('section').count()==37 and a.locator('.task').count()==15
    assert not a.locator('.katex-error').count() and a.locator('#s17 .mfrac').count()>0
@@ -26,7 +26,7 @@ with sync_playwright() as pw:
    a.click('[data-show]')
    a.locator('.task input').first.check()
    a.reload()
-   a.wait_for_selector('.drill')
+   a.click('[data-mode=full]');a.wait_for_selector('.drill')
    assert '7%' in a.inner_text('.drill strong')
    a.click('[data-copy]')
    a.wait_for_selector('.drill [role=status]:not(:empty)')
